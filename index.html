@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WELCOME — eleeven_eightx</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --surface: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.07);
+      --ink: #0f172a;
+      --muted: #52525b;
+      --ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --ios-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --status-color: #10b981;
+      --status-glow: rgba(16, 185, 129, 0.45);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .white-sheen {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(15, 23, 42, 0.03) 0%, transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(15, 23, 42, 0.025) 0%, transparent 40%);
+    }
+
+    /* Tirai Masuk: HANYA WELCOME (GPU transform only) */
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      left: 0; right: 0;
+      height: 50.5%;
+      background: #0d0d0f;
+      transition: transform 0.9s var(--ios-spring);
+      will-change: transform;
+    }
+
+    .curtain-top { top: 0; transform: translate3d(0, 0, 0); }
+    .curtain-bottom { bottom: 0; transform: translate3d(0, 0, 0); }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #ffffff;
+      padding: 0 24px;
+      transition: opacity 0.45s ease, transform 0.55s var(--ios-spring);
+      will-change: transform, opacity;
+    }
+
+    .intro-welcome {
+      font-size: clamp(34px, 9vw, 68px);
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .intro-brand {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .intro-curtain.is-open .intro-content { opacity: 0; transform: translate3d(0, -16px, 0) scale(0.96); }
+    .intro-curtain.is-open .curtain-top { transform: translate3d(0, -100%, 0); }
+    .intro-curtain.is-open .curtain-bottom { transform: translate3d(0, 100%, 0); }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 18px 16px 88px;
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition: opacity 0.65s var(--ios-spring) 0.15s, transform 0.7s var(--ios-spring) 0.15s;
+    }
+
+    body.is-ready .wrap {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Navigasi Ringan */
+    .nav-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      margin-bottom: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      flex: 1 0 auto;
+      padding: 9px 13px;
+      border: none;
+      border-radius: 16px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.2s var(--ios-bounce), background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-btn:active { transform: scale(0.92); }
+    .nav-btn:hover { color: var(--ink); background: rgba(15, 23, 42, 0.04); }
+    .nav-btn.is-active { background: #0f172a; color: #ffffff; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 24px 18px;
+      border-radius: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-color);
+      box-shadow: 0 0 0 0 var(--status-glow);
+      animation: statusPulse 2s infinite;
+    }
+
+    @keyframes statusPulse {
+      0%   { box-shadow: 0 0 0 0 var(--status-glow); }
+      70%  { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(23px, 5vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      text-transform: uppercase;
+    }
+
+    .hero-brand {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Halaman SPA */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.32s ease, transform 0.38s var(--ios-spring);
+    }
+    .page-view.is-active { display: block; }
+    .page-view.is-shown { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    /* Kotak Announcement Highlight */
+    .announce-box {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 26px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+    }
+    .announce-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 6px; }
+    .announce-big { font-size: clamp(26px, 6.8vw, 50px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; text-transform: uppercase; margin-bottom: 10px; }
+    .announce-message { font-size: 14.5px; color: rgba(255,255,255,0.9); white-space: pre-line; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 13px; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; }
+    .section-count { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Search Bar Gaya iOS (Expand Otomatis) */
+    .search-shell {
+      margin-bottom: 14px;
+      padding: 5px;
+      border-radius: 22px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ios-spring);
+    }
+    .search-shell.is-expanded {
+      background: #ffffff;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1), 0 0 0 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .search-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .search-trigger:active { transform: scale(0.98); }
+
+    .search-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s var(--ios-spring), opacity 0.25s ease;
+    }
+    .search-shell.is-expanded .search-drawer {
+      max-height: 120px;
+      opacity: 1;
+    }
+
+    .search-row { display: flex; gap: 8px; padding: 4px 6px 6px; }
+    .search-input {
+      flex: 1;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { background: #ffffff; border-color: #0f172a; }
+
+    .search-close {
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Grid Partner */
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .partner-card, .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ios-spring), box-shadow 0.25s ease, border-color 0.2s ease;
+    }
+
+    .partner-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .partner-card:hover, .panel:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: rgba(15, 23, 42, 0.16);
+      box-shadow: var(--shadow-md);
+    }
+    .partner-card:active { transform: scale(0.98); }
+
+    .partner-top { display: flex; align-items: center; gap: 12px; }
+
+    .avatar-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      padding: 2px;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 13px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ig-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #0f172a; color: #fff; }
+    .avatar-inner.use-fallback .avatar-img { display: none; }
+    .avatar-inner.use-fallback .ig-fallback { display: flex; }
+
+    .partner-meta { min-width: 0; flex: 1; }
+    .partner-role { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .partner-name-row { display: flex; align-items: center; gap: 5px; }
+    .partner-name { font-size: 15.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .partner-handle { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Centang Verifikasi (BIRU / EMAS / RGB) */
+    .verified-badge {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .verified-badge.badge-biru { color: #1d9bf0; }
+    .verified-badge.badge-emas { color: #d97706; }
+    .verified-badge.badge-rgb {
+      animation: rgbText 2.4s linear infinite;
+    }
+    @keyframes rgbText {
+      0%   { color: #ef4444; }
+      25%  { color: #eab308; }
+      50%  { color: #10b981; }
+      75%  { color: #3b82f6; }
+      100% { color: #ef4444; }
+    }
+
+    /* Tombol Dasar & Variasi Khusus (RGB / EMAS / BIRU) */
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.2s var(--ios-bounce), opacity 0.2s ease;
+    }
+    .btn-ig:active { transform: scale(0.95); }
+
+    .btn-ig.btn-biru {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+    .btn-ig.btn-emas {
+      background: linear-gradient(135deg, #d97706, #f59e0b, #b45309);
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+    }
+    .btn-ig.btn-rgb {
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ef4444);
+      background-size: 300% 100%;
+      animation: rgbBtn 3.2s linear infinite;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.25);
+    }
+    @keyframes rgbBtn {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .btn-logo { width: 17px; height: 17px; border-radius: 4px; object-fit: cover; background: #fff; flex-shrink: 0; }
+    .btn-logo.is-hidden { display: none; }
+    .btn-svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* Panel & Daftar */
+    .stack { display: grid; gap: 12px; }
+    .panel-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .panel-desc { font-size: 13.5px; color: var(--muted); }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .showcase-tile { background: #0f172a; color: #fff; border-radius: 20px; padding: 20px 14px; text-align: center; }
+    .showcase-num { font-size: 24px; font-weight: 900; }
+    .showcase-label { margin-top: 4px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .form-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .form-input:focus { border-color: #0f172a; }
+
+    .summary-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 13px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+    .summary-box.show { display: block; }
+
+    .footer {
+      margin-top: 38px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .partner-grid, .showcase-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .intro-curtain { display: none; }
+      body .wrap { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="white-sheen" aria-hidden="true"></div>
+
+  <!-- Tirai Masuk: HANYA WELCOME -->
+  <div id="introCurtain" class="intro-curtain" aria-hidden="true">
+    <div class="curtain-panel curtain-top"></div>
+    <div class="curtain-panel curtain-bottom"></div>
+    <div class="intro-content">
+      <div class="intro-welcome">WELCOME</div>
+      <div class="intro-brand">eleeven_eightx</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="nav-bar" aria-label="Navigasi Halaman">
+      <button type="button" class="nav-btn is-active" data-page="partner">Partner</button>
+      <button type="button" class="nav-btn" data-page="announcement">Announcement</button>
+      <button type="button" class="nav-btn" data-page="showcase">Showcase</button>
+      <button type="button" class="nav-btn" data-page="jadwal">Jadwal</button>
+      <button type="button" class="nav-btn" data-page="rules">Rules</button>
+      <button type="button" class="nav-btn" data-page="stats">Stats</button>
+      <button type="button" class="nav-btn" data-page="daftar">Daftar</button>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span id="statusLabel">Pure White Glass</span>
+      </div>
+      <h1 class="hero-title">WELCOME WEB PARTNER</h1>
+      <div class="hero-brand">eleeven_eightx</div>
+    </header>
+
+    <!-- 1. PARTNER -->
+    <section id="page-partner" class="page-view is-active is-shown">
+      <div class="announce-box">
+        <div class="announce-label">Official Notice</div>
+        <div class="announce-big">ANNOUNCED eleeven_eightx</div>
+        <p id="announceMessage" class="announce-message"></p>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">PARTNER</h2>
+        <span id="partnerCount" class="section-count"></span>
+      </div>
+
+      <div id="searchShell" class="search-shell">
+        <button type="button" id="searchTrigger" class="search-trigger" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Cari Akun Instagram Partner</span>
+        </button>
+        <div class="search-drawer">
+          <div class="search-row">
+            <input type="search" id="partnerSearch" class="search-input" placeholder="Ketik nama atau @username IG..." />
+            <button type="button" id="searchClose" class="search-close">Tutup</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="partnerGrid" class="partner-grid"></div>
+    </section>
+
+    <!-- 2. ANNOUNCEMENT (TAB BARU + SEARCH) -->
+    <section id="page-announcement" class="page-view">
+      <div class="section-head">
+        <h2 class="section-title">ANNOUNCEMENT</h2>
+        <span id="announceCount" class="section-count"></span>
+      </div>
+      <div id="announceSearchShell" class="search-shell is-expanded">
+        <div class="search-row" style="padding-top: 6px;">
+          <input type="search" id="announceSearch" class="search-input" placeholder="Cari pengumuman atau kata kunci..." />
+        </div>
+      </div>
+      <div id="announceList" class="stack"></div>
+    </section>
+
+    <!-- 3. SHOWCASE -->
+    <section id="page-showcase" class="page-view">
+      <div class="showcase-grid">
+        <div class="showcase-tile"><div id="statActive" class="showcase-num">0</div><div class="showcase-label">Partner Aktif</div></div>
+        <div class="showcase-tile"><div class="showcase-num">100</div><div class="showcase-label">Slot Tersedia</div></div>
+        <div class="showcase-tile"><div class="showcase-num">60FPS</div><div class="showcase-label">Optimized</div></div>
+      </div>
+      <div class="stack">
+        <div class="panel">
+          <div class="panel-title">Direktori Partner Terverifikasi</div>
+          <p class="panel-desc">Semua akun di halaman Partner mendukung label verifikasi khusus: centang biru, centang emas, dan centang RGB dengan tombol menyala otomatis.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Ekosistem Kolaborasi</div>
+          <p class="panel-desc">Hub resmi untuk memantau daftar partner, jadwal batch repost, aturan main komunitas, hingga pengajuan akun baru ke email admin <strong>aapis3308@gmail.com</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. JADWAL -->
+    <section id="page-jadwal" class="page-view">
+      <div class="stack">
+        <div class="panel">
+          <div class="panel-title">Batch Post &amp; Repost Harian</div>
+          <p class="panel-desc">Koordinasi unggahan konten dan repost story antar partner dilakukan sesuai giliran yang diumumkan admin pada tab Announcement.</p>
+          <div class="tag-row"><span class="pill">Rutin</span><span class="pill">Semua Partner</span></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Evaluasi Keaktifan Mingguan</div>
+          <p class="panel-desc">Setiap pekan admin memeriksa keaktifan akun, validitas link Instagram, serta status grup WhatsApp partner agar daftar tetap bersih dan aktif.</p>
+          <div class="tag-row"><span class="pill">Mingguan</span><span class="pill">Wajib</span></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Pembukaan &amp; Penutupan Gelombang</div>
+          <p class="panel-desc">Status gelombang baru akan diperbarui melalui indikator warna server di header (HIJAU = Open, MERAH = Tutup, BIRU = Maintenance/Info) dan tab Announcement.</p>
+          <div class="tag-row"><span class="pill">Fleksibel</span><span class="pill">Admin Update</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RULES -->
+    <section id="page-rules" class="page-view">
+      <div class="stack">
+        <div class="panel">
+          <div class="panel-title">1. Akun Asli &amp; Aktif</div>
+          <p class="panel-desc">Setiap partner wajib menggunakan akun Instagram aktif, bukan akun kloningan/spam, dan bersedia menjaga kualitas interaksi bersama komunitas.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-title">2. Validitas Link Instagram &amp; WA</div>
+          <p class="panel-desc">Pastikan link akun Instagram dan grup WhatsApp partner selalu aktif dan dapat dibuka oleh publik. Jika ada perubahan username, segera laporkan ke admin.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-title">3. Etika Promosi &amp; Anti Spam</div>
+          <p class="panel-desc">Dilarang keras menyebarkan link berbahaya, penipuan, judi, maupun komentar spam yang merugikan sesama partner atau merusak reputasi eleeven_eightx.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-title">4. Ketentuan Verifikasi (Biru / Emas / RGB)</div>
+          <p class="panel-desc">Lencana centang verifikasi diberikan langsung oleh admin berdasarkan keaktifan, kontribusi kolaborasi, dan kepatuhan terhadap seluruh aturan komunitas.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-title">5. Hak Evaluasi Admin</div>
+          <p class="panel-desc">Admin berhak memperbarui jadwal, memindahkan urutan slot, atau menonaktifkan slot partner yang melanggar ketentuan tanpa pemberitahuan sebelumnya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. STATS -->
+    <section id="page-stats" class="page-view">
+      <div class="stack">
+        <div class="panel"><div class="panel-title">Utilisasi Slot Partner</div><p id="statsUtil" class="panel-desc">Memuat statistik...</p></div>
+        <div class="panel"><div class="panel-title">Status Verifikasi</div><p id="statsVerified" class="panel-desc">Memuat data verifikasi...</p></div>
+        <div class="panel"><div class="panel-title">Optimalisasi Performa</div><p class="panel-desc">Arsitektur single-file HTML tanpa CDN luar, mengurangi penggunaan backdrop blur berlapis, dan memakai transform GPU untuk transisi ringan di HP.</p></div>
+      </div>
+    </section>
+
+    <!-- 7. DAFTAR -->
+    <section id="page-daftar" class="page-view">
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom: 12px;">Form Pengajuan Partner</div>
+        <form id="quickForm">
+          <div class="form-group"><label class="form-label" for="qIg">Nama Akun IG *</label><input type="text" id="qIg" class="form-input" placeholder="@akun_kamu" required /></div>
+          <div class="form-group"><label class="form-label" for="qFollowers">Jumlah Follower *</label><input type="number" id="qFollowers" class="form-input" placeholder="1500" min="0" required /></div>
+          <div class="form-group"><label class="form-label" for="qWa">Link Grup WA Partner *</label><input type="url" id="qWa" class="form-input" placeholder="https://chat.whatsapp.com/..." required /></div>
+          <div class="form-group"><label class="form-label" for="qPhone">Nomor Ponsel Admin *</label><input type="tel" id="qPhone" class="form-input" placeholder="081234567890" required /></div>
+          <button type="submit" class="btn-ig">Kirim ke Gmail Admin (aapis3308@gmail.com)</button>
+          <button type="button" id="qCopy" class="btn-ig" style="margin-top: 8px;">Salin Ringkasan</button>
+        </form>
+        <div id="qSummary" class="summary-box"></div>
+      </div>
+    </section>
+
+    <footer class="footer">&copy; eleeven_eightx &middot; Pure White Glass Hub</footer>
+  </div>
+
+  <script>
+    // ==========================================================
+    // 1. STATUS SERVER (TITIK DI "Pure White Glass")
+    //    Pilihan: "HIJAU" | "MERAH" | "BIRU"
+    // ==========================================================
+    const STATUS_SERVER = "HIJAU";
+    const STATUS_TEXT = "Pure White Glass";
+
+    // ==========================================================
+    // 2. PESAN UTAMA ANNOUNCED DI HALAMAN PARTNER
+    // ==========================================================
+    const PESAN_ANNOUNCED =
+      "Selamat datang di pusat partner resmi eleeven_eightx. Pantau terus update info, jadwal collab, dan partner baru di tab Announcement.";
+
+    // ==========================================================
+    // 3. DAFTAR PENGUMUMAN (TAB "Announcement" + SEARCH)
+    // ==========================================================
+    const ANNOUNCEMENTS = [
+      {
+        title: "Pembukaan Slot Partner eleeven_eightx",
+        date: "Update Terbaru",
+        tag: "Resmi",
+        body: "Saat ini tersedia 100 slot partner yang siap diisi. Pastikan akun Instagram aktif dan link grup WhatsApp masih valid sebelum mengajukan pendaftaran melalui tab Daftar."
+      },
+      {
+        title: "Fitur Centang Verifikasi & Tombol RGB",
+        date: "Info Sistem",
+        tag: "Fitur",
+        body: "Akun partner terpilih bisa mendapatkan lencana centang BIRU, EMAS, atau RGB serta tombol khusus yang menyala sesuai status verifikasi yang diatur admin."
+      },
+      {
+        title: "Aturan Koordinasi & Repost",
+        date: "Pengingat",
+        tag: "Rules",
+        body: "Harap selalu menjaga etika komunitas, tidak melakukan spam tautan berbahaya, dan mengikuti jadwal batch post yang telah ditentukan bersama."
+      }
+    ];
+
+    // ==========================================================
+    // 4. 100 SLOT AKUN PARTNER BERJEJER RAPI (TINGGAL ISI)
+    //    badge       : "" | "BIRU" | "EMAS" | "RGB"
+    //    buttonStyle : "" | "BIRU" | "EMAS" | "RGB"
+    // ==========================================================
+    const PARTNER_LINKS = [
+      { name: "Misteri Garage", url: "https://www.instagram.com/misterigarage11?bqrl=a3VxbXBnNDJnN2tu", logo: "", badge: "EMAS", buttonStyle: "" }, // Slot 1
+      { name: "Privater Garage Vol. 2", url: "https://www.instagram.com/privatergarage._vol2?evlk=YTVxZmJ4cHl2bDRu", logo: "", badge: "", buttonStyle: "" }, // Slot 2
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 3
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 4
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 5
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 6
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 7
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 8
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 9
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 10
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 11
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 12
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 13
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 14
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 15
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 16
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 17
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 18
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 19
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 20
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 21
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 22
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 23
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 24
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 25
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 26
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 27
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 28
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 29
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 30
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 31
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 32
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 33
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 34
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 35
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 36
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 37
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 38
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 39
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 40
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 41
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 42
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 43
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 44
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 45
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 46
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 47
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 48
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 49
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 50
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 51
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 52
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 53
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 54
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 55
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 56
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 57
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 58
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 59
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 60
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 61
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 62
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 63
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 64
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 65
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 66
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 67
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 68
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 69
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 70
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 71
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 72
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 73
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 74
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 75
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 76
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 77
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 78
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 79
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 80
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 81
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 82
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 83
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 84
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 85
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 86
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 87
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 88
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 89
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 90
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 91
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 92
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 93
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 94
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 95
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 96
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 97
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 98
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 99
+      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }  // Slot 100
+    ];
+
+    // Terapkan warna Status Server ("HIJAU" / "MERAH" / "BIRU")
+    const statusMap = {
+      HIJAU: { color: "#10b981", glow: "rgba(16, 185, 129, 0.45)" },
+      MERAH: { color: "#ef4444", glow: "rgba(239, 68, 68, 0.45)" },
+      BIRU:  { color: "#3b82f6", glow: "rgba(59, 130, 246, 0.45)" }
+    };
+    const pickedStatus = statusMap[String(STATUS_SERVER).toUpperCase()] || statusMap.HIJAU;
+    document.documentElement.style.setProperty("--status-color", pickedStatus.color);
+    document.documentElement.style.setProperty("--status-glow", pickedStatus.glow);
+    document.getElementById("statusLabel").textContent = STATUS_TEXT;
+    document.getElementById("announceMessage").textContent = PESAN_ANNOUNCED;
+
+    function extractIgUsername(url) {
+      try {
+        const parts = new URL(url).pathname.split("/").filter(Boolean);
+        return parts[0] || "partner";
+      } catch {
+        return "partner";
+      }
+    }
+
+    const igAvatarSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+    const igBtnSvg = `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+
+    function getVerifiedSvg(badgeType) {
+      const t = String(badgeType || "").toUpperCase();
+      if (t !== "BIRU" && t !== "EMAS" && t !== "RGB") return "";
+      const cls = t === "BIRU" ? "badge-biru" : t === "EMAS" ? "badge-emas" : "badge-rgb";
+      return `<span class="verified-badge ${cls}" title="Verified ${t}">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.39 1.73 2.94-.32 1.24 2.68 2.68 1.24-.32 2.94L22.66 12l-1.73 2.39.32 2.94-2.68 1.24-1.24 2.68-2.94-.32L12 22.66l-2.39-1.73-2.94.32-1.24-2.68-2.68-1.24.32-2.94L1.34 12l1.73-2.39-.32-2.94 2.68-1.24 1.24-2.68 2.94.32L12 2zm-1.1 14.3l6.1-6.1-1.4-1.4-4.7 4.7-2.2-2.2-1.4 1.4 3.6 3.6z"/>
+        </svg>
+      </span>`;
+    }
+
+    const activePartners = PARTNER_LINKS.filter((item) => item && item.url && item.url.trim() !== "");
+    const verifiedCount = activePartners.filter((p) => ["BIRU", "EMAS", "RGB"].includes(String(p.badge || "").toUpperCase())).length;
+
+    const grid = document.getElementById("partnerGrid");
+    const countEl = document.getElementById("partnerCount");
+    document.getElementById("statActive").textContent = String(activePartners.length);
+    document.getElementById("statsUtil").textContent = `${activePartners.length} dari 100 slot partner aktif (${100 - activePartners.length} slot kosong siap diisi).`;
+    document.getElementById("statsVerified").textContent = `${verifiedCount} akun terverifikasi (Biru / Emas / RGB).`;
+
+    function renderPartners(keyword = "") {
+      const q = keyword.trim().toLowerCase();
+      const filtered = activePartners.filter((p) => {
+        const u = extractIgUsername(p.url).toLowerCase();
+        const n = (p.name || "").toLowerCase();
+        return !q || u.includes(q) || n.includes(q);
+      });
+      countEl.textContent = `${filtered.length} / ${activePartners.length} Aktif`;
+      grid.innerHTML = "";
+
+      filtered.forEach((partner, idx) => {
+        const username = extractIgUsername(partner.url);
+        const displayName = (partner.name && partner.name.trim()) || `@${username}`;
+        const logoSrc = (partner.logo && partner.logo.trim()) || "https://www.google.com/s2/favicons?domain=instagram.com&sz=128";
+        const btnType = String(partner.buttonStyle || "").toUpperCase();
+        const btnClass = btnType === "RGB" ? "btn-rgb" : btnType === "EMAS" ? "btn-emas" : btnType === "BIRU" ? "btn-biru" : "";
+
+        const card = document.createElement("article");
+        card.className = "partner-card";
+        card.innerHTML = `
+          <div class="partner-top">
+            <div class="avatar-wrap"><div class="avatar-inner"><img class="avatar-img" src="${logoSrc}" alt="Logo ${displayName}" loading="lazy" /><div class="ig-fallback">${igAvatarSvg}</div></div></div>
+            <div class="partner-meta">
+              <div class="partner-role">PARTNER #${idx + 1}</div>
+              <div class="partner-name-row">
+                <div class="partner-name">${displayName}</div>
+                ${getVerifiedSvg(partner.badge)}
+              </div>
+              <div class="partner-handle">@${username}</div>
+            </div>
+          </div>
+          <a class="btn-ig ${btnClass}" href="${partner.url}" target="_blank" rel="noopener noreferrer">
+            <img class="btn-logo" src="${logoSrc}" alt="" loading="lazy" />
+            ${igBtnSvg}
+            <span>Buka @${username}</span>
+          </a>
+        `;
+        grid.appendChild(card);
+
+        const avatarImg = card.querySelector(".avatar-img");
+        const avatarBox = card.querySelector(".avatar-inner");
+        avatarImg.addEventListener("error", () => avatarBox.classList.add("use-fallback"));
+        const btnLogo = card.querySelector(".btn-logo");
+        btnLogo.addEventListener("error", () => btnLogo.classList.add("is-hidden"));
+      });
+    }
+
+    renderPartners();
+
+    // Render & Search Tab Announcement
+    const announceList = document.getElementById("announceList");
+    const announceCount = document.getElementById("announceCount");
+
+    function renderAnnouncements(keyword = "") {
+      const q = keyword.trim().toLowerCase();
+      const filtered = ANNOUNCEMENTS.filter((a) =>
+        !q ||
+        (a.title || "").toLowerCase().includes(q) ||
+        (a.body || "").toLowerCase().includes(q) ||
+        (a.tag || "").toLowerCase().includes(q)
+      );
+      announceCount.textContent = `${filtered.length} Pengumuman`;
+      announceList.innerHTML = "";
+
+      filtered.forEach((item) => {
+        const el = document.createElement("article");
+        el.className = "panel";
+        el.innerHTML = `
+          <div class="panel-title">${item.title}</div>
+          <p class="panel-desc">${item.body}</p>
+          <div class="tag-row">
+            <span class="pill">${item.tag || "Info"}</span>
+            <span class="pill">${item.date || "Terbaru"}</span>
+          </div>
+        `;
+        announceList.appendChild(el);
+      });
+    }
+    renderAnnouncements();
+    document.getElementById("announceSearch").addEventListener("input", (e) => renderAnnouncements(e.target.value));
+
+    // iOS Search Bar Partner
+    const searchShell = document.getElementById("searchShell");
+    const searchTrigger = document.getElementById("searchTrigger");
+    const searchInput = document.getElementById("partnerSearch");
+    const searchClose = document.getElementById("searchClose");
+
+    searchTrigger.addEventListener("click", () => {
+      searchShell.classList.add("is-expanded");
+      searchTrigger.setAttribute("aria-expanded", "true");
+      setTimeout(() => searchInput.focus(), 100);
+    });
+    searchClose.addEventListener("click", () => {
+      searchShell.classList.remove("is-expanded");
+      searchTrigger.setAttribute("aria-expanded", "false");
+      searchInput.value = "";
+      renderPartners("");
+    });
+    searchInput.addEventListener("input", (e) => renderPartners(e.target.value));
+
+    // Navigasi Tab
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const pageViews = document.querySelectorAll(".page-view");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.page;
+        navButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        pageViews.forEach((view) => {
+          const match = view.id === `page-${target}`;
+          view.classList.toggle("is-active", match);
+          if (match) requestAnimationFrame(() => view.classList.add("is-shown"));
+          else view.classList.remove("is-shown");
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Form Daftar
+    const qForm = document.getElementById("quickForm");
+    const qSummary = document.getElementById("qSummary");
+    const qCopy = document.getElementById("qCopy");
+
+    qForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ig = document.getElementById("qIg").value.trim();
+      const followers = document.getElementById("qFollowers").value.trim();
+      const wa = document.getElementById("qWa").value.trim();
+      const phone = document.getElementById("qPhone").value.trim();
+      const text = ["Pendaftaran Partner eleeven_eightx", `• IG: ${ig}`, `• Follower: ${followers}`, `• Grup WA: ${wa}`, `• No Admin: ${phone}`].join("\n");
+      qSummary.textContent = text;
+      qSummary.classList.add("show");
+      window.location.href = `mailto:aapis3308@gmail.com?subject=${encodeURIComponent("Partner - " + ig)}&body=${encodeURIComponent(text)}`;
+    });
+
+    qCopy.addEventListener("click", () => {
+      if (!qSummary.textContent) return;
+      navigator.clipboard?.writeText(qSummary.textContent);
+      qCopy.textContent = "Tersalin!";
+      setTimeout(() => { qCopy.textContent = "Salin Ringkasan"; }, 1800);
+    });
+
+    // Tirai Masuk WELCOME
+    const curtain = document.getElementById("introCurtain");
+    setTimeout(() => {
+      curtain.classList.add("is-open");
+      document.body.classList.add("is-ready");
+    }, 1100);
+    setTimeout(() => { curtain.style.display = "none"; }, 2100);
+  </script>
+</body>
+</html>
