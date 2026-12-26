@@ -14,19 +14,17 @@
 
     :root {
       --bg: #ffffff;
-      --surface: rgba(255, 255, 255, 0.92);
+      --surface: rgba(255, 255, 255, 0.94);
       --border: rgba(15, 23, 42, 0.08);
       --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.07);
       --ink: #0f172a;
       --muted: #52525b;
-      --ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --ios-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --ios-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       --status-color: #10b981;
       --status-glow: rgba(16, 185, 129, 0.45);
     }
-
-    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -57,6 +55,7 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
+      contain: strict;
     }
 
     .curtain-panel {
@@ -64,7 +63,7 @@
       left: 0; right: 0;
       height: 50.5%;
       background: #0d0d0f;
-      transition: transform 0.9s var(--ios-spring);
+      transition: transform 0.85s var(--ios-spring);
       will-change: transform;
     }
 
@@ -77,7 +76,7 @@
       text-align: center;
       color: #ffffff;
       padding: 0 24px;
-      transition: opacity 0.45s ease, transform 0.55s var(--ios-spring);
+      transition: opacity 0.42s ease, transform 0.55s var(--ios-spring);
       will-change: transform, opacity;
     }
 
@@ -109,7 +108,8 @@
       padding: 18px 16px 88px;
       opacity: 0;
       transform: translate3d(0, 16px, 0);
-      transition: opacity 0.65s var(--ios-spring) 0.15s, transform 0.7s var(--ios-spring) 0.15s;
+      transition: opacity 0.65s var(--ios-spring) 0.12s, transform 0.72s var(--ios-spring) 0.12s;
+      will-change: transform, opacity;
     }
 
     body.is-ready .wrap {
@@ -127,7 +127,7 @@
       padding: 6px;
       margin-bottom: 20px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-md);
       overflow-x: auto;
@@ -147,6 +147,7 @@
       font-weight: 800;
       letter-spacing: 0.02em;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.2s var(--ios-bounce), background-color 0.2s ease, color 0.2s ease;
     }
     .nav-btn:active { transform: scale(0.92); }
@@ -216,8 +217,9 @@
     .page-view {
       display: none;
       opacity: 0;
-      transform: translate3d(0, 12px, 0);
-      transition: opacity 0.32s ease, transform 0.38s var(--ios-spring);
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.26s var(--ios-spring), transform 0.34s var(--ios-spring);
+      will-change: transform, opacity;
     }
     .page-view.is-active { display: block; }
     .page-view.is-shown { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -247,7 +249,7 @@
     .section-title { font-size: 13px; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; }
     .section-count { font-size: 12px; color: var(--muted); font-weight: 600; }
 
-    /* Search Bar Gaya iOS (Expand Otomatis) */
+    /* Search Bar Gaya iOS */
     .search-shell {
       margin-bottom: 14px;
       padding: 5px;
@@ -328,6 +330,7 @@
       border-radius: 22px;
       padding: 18px;
       box-shadow: var(--shadow-sm);
+      contain: layout style;
       transition: transform 0.25s var(--ios-spring), box-shadow 0.25s ease, border-color 0.2s ease;
     }
 
@@ -379,7 +382,6 @@
     .partner-name { font-size: 15.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .partner-handle { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Centang Verifikasi (BIRU / EMAS / RGB) */
     .verified-badge {
       width: 16px;
       height: 16px;
@@ -390,9 +392,7 @@
     }
     .verified-badge.badge-biru { color: #1d9bf0; }
     .verified-badge.badge-emas { color: #d97706; }
-    .verified-badge.badge-rgb {
-      animation: rgbText 2.4s linear infinite;
-    }
+    .verified-badge.badge-rgb { animation: rgbText 2.4s linear infinite; }
     @keyframes rgbText {
       0%   { color: #ef4444; }
       25%  { color: #eab308; }
@@ -401,7 +401,6 @@
       100% { color: #ef4444; }
     }
 
-    /* Tombol Dasar & Variasi Khusus (RGB / EMAS / BIRU) */
     .btn-ig {
       display: inline-flex;
       align-items: center;
@@ -445,7 +444,6 @@
     .btn-logo.is-hidden { display: none; }
     .btn-svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    /* Panel & Daftar */
     .stack { display: grid; gap: 12px; }
     .panel-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
     .panel-desc { font-size: 13.5px; color: var(--muted); }
@@ -492,6 +490,57 @@
     }
     .summary-box.show { display: block; }
 
+    /* Dev Studio / Poster SG */
+    .dev-lock-card {
+      max-width: 440px;
+      margin: 12px auto;
+      text-align: center;
+      padding: 28px 22px;
+    }
+    .dev-error {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #dc2626;
+      min-height: 18px;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .sg-preview-wrap {
+      background: #0b0f19;
+      border-radius: 24px;
+      padding: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: var(--shadow-md);
+    }
+    .sg-canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      background: #111827;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid var(--border);
+    }
+    .slot-pill-info {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
     .footer {
       margin-top: 38px;
       text-align: center;
@@ -503,6 +552,9 @@
       border: 1px solid var(--border);
     }
 
+    @media (max-width: 720px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 640px) {
       .partner-grid, .showcase-grid { grid-template-columns: 1fr; }
     }
@@ -536,6 +588,7 @@
       <button type="button" class="nav-btn" data-page="rules">Rules</button>
       <button type="button" class="nav-btn" data-page="stats">Stats</button>
       <button type="button" class="nav-btn" data-page="daftar">Daftar</button>
+      <button type="button" class="nav-btn" data-page="devstudio">Dev Studio</button>
     </nav>
 
     <header class="hero">
@@ -576,7 +629,7 @@
       <div id="partnerGrid" class="partner-grid"></div>
     </section>
 
-    <!-- 2. ANNOUNCEMENT (TAB BARU + SEARCH) -->
+    <!-- 2. ANNOUNCEMENT -->
     <section id="page-announcement" class="page-view">
       <div class="section-head">
         <h2 class="section-title">ANNOUNCEMENT</h2>
@@ -681,10 +734,78 @@
       </div>
     </section>
 
+    <!-- 8. DEV STUDIO (TERKUNCI DEVELOPER KEY: APIP) -->
+    <section id="page-devstudio" class="page-view">
+      <div id="devLockBox" class="panel dev-lock-card">
+        <div class="panel-title">DEV STUDIO LOCKED</div>
+        <p class="panel-desc" style="margin-bottom: 14px;">Generator Foto Story IG (9:16) otomatis dari slot partner 1–100.</p>
+        <form id="devKeyForm">
+          <div class="form-group" style="text-align: left;">
+            <label class="form-label" for="devKeyInput">MASUKKAN DEVELOPER KEY :</label>
+            <input type="password" id="devKeyInput" class="form-input" placeholder="Ketik APIP" autocomplete="off" required />
+          </div>
+          <button type="submit" class="btn-ig">Buka Dev Studio</button>
+          <div id="devKeyError" class="dev-error"></div>
+        </form>
+      </div>
+
+      <div id="devStudioBox" style="display: none;">
+        <div class="section-head">
+          <h2 class="section-title">DEV STUDIO • SG POSTER</h2>
+          <span id="studioSlotInfo" class="section-count"></span>
+        </div>
+
+        <div class="studio-grid">
+          <div class="panel">
+            <p class="slot-pill-info">Otomatis membaca slot 1–100 yang terisi. Saat kamu tambah slot baru di koding, daftarnya ikut ter-update.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="studioPartnerSelect">Pilih Partner Aktif (Slot 1–100)</label>
+              <select id="studioPartnerSelect" class="form-input"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="studioGreeting">Sambutan di Foto SG</label>
+              <textarea id="studioGreeting" class="form-input" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="studioWatermark">Watermark</label>
+              <input type="text" id="studioWatermark" class="form-input" value="eleeven_eightx" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="studioTheme">Tema Poster Story</label>
+              <select id="studioTheme" class="form-input">
+                <option value="DARK_GOLD">Dark Obsidian + Gold Accent</option>
+                <option value="PURE_GLASS">Pure White Glass + Ink</option>
+                <option value="RGB_NEON">Midnight RGB Glow</option>
+              </select>
+            </div>
+
+            <button type="button" id="downloadSgBtn" class="btn-ig btn-emas">Download Foto SG (1080x1920 PNG)</button>
+            <div class="btn-row">
+              <button type="button" id="resetGreetingBtn" class="btn-ig btn-secondary">Reset Sambutan</button>
+              <button type="button" id="lockDevBtn" class="btn-ig btn-secondary">Kunci Ulang</button>
+            </div>
+          </div>
+
+          <div class="sg-preview-wrap">
+            <canvas id="sgCanvas" class="sg-canvas" width="1080" height="1920"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">&copy; eleeven_eightx &middot; Pure White Glass Hub</footer>
   </div>
 
   <script>
+    // ==========================================================
+    // SANDI DEVELOPER STUDIO
+    // ==========================================================
+    const DEVELOPER_KEY = "APIP";
+
     // ==========================================================
     // 1. STATUS SERVER (TITIK DI "Pure White Glass")
     //    Pilihan: "HIJAU" | "MERAH" | "BIRU"
@@ -702,7 +823,7 @@
     // 3. DAFTAR PENGUMUMAN (TAB "Announcement" + SEARCH)
     // ==========================================================
     const ANNOUNCEMENTS = [
-     {
+      {
         title: "Partner baru eleeven_eightx",
         date: "By : Apip",
         tag: "from the developer ",
@@ -836,7 +957,7 @@
       { name: "", url: "", logo: "", badge: "", buttonStyle: "" }  // Slot 100
     ];
 
-    // Terapkan warna Status Server ("HIJAU" / "MERAH" / "BIRU")
+    // Terapkan warna Status Server
     const statusMap = {
       HIJAU: { color: "#10b981", glow: "rgba(16, 185, 129, 0.45)" },
       MERAH: { color: "#ef4444", glow: "rgba(239, 68, 68, 0.45)" },
@@ -871,7 +992,11 @@
       </span>`;
     }
 
-    const activePartners = PARTNER_LINKS.filter((item) => item && item.url && item.url.trim() !== "");
+    // Baca otomatis slot 1..100 yang terisi
+    const activePartners = PARTNER_LINKS
+      .map((item, idx) => ({ ...item, slotNumber: idx + 1 }))
+      .filter((item) => item && item.url && item.url.trim() !== "");
+
     const verifiedCount = activePartners.filter((p) => ["BIRU", "EMAS", "RGB"].includes(String(p.badge || "").toUpperCase())).length;
 
     const grid = document.getElementById("partnerGrid");
@@ -888,9 +1013,9 @@
         return !q || u.includes(q) || n.includes(q);
       });
       countEl.textContent = `${filtered.length} / ${activePartners.length} Aktif`;
-      grid.innerHTML = "";
+      const frag = document.createDocumentFragment();
 
-      filtered.forEach((partner, idx) => {
+      filtered.forEach((partner) => {
         const username = extractIgUsername(partner.url);
         const displayName = (partner.name && partner.name.trim()) || `@${username}`;
         const logoSrc = (partner.logo && partner.logo.trim()) || "https://www.google.com/s2/favicons?domain=instagram.com&sz=128";
@@ -903,7 +1028,7 @@
           <div class="partner-top">
             <div class="avatar-wrap"><div class="avatar-inner"><img class="avatar-img" src="${logoSrc}" alt="Logo ${displayName}" loading="lazy" /><div class="ig-fallback">${igAvatarSvg}</div></div></div>
             <div class="partner-meta">
-              <div class="partner-role">PARTNER #${idx + 1}</div>
+              <div class="partner-role">SLOT #${partner.slotNumber}</div>
               <div class="partner-name-row">
                 <div class="partner-name">${displayName}</div>
                 ${getVerifiedSvg(partner.badge)}
@@ -917,16 +1042,17 @@
             <span>Buka @${username}</span>
           </a>
         `;
-        grid.appendChild(card);
 
         const avatarImg = card.querySelector(".avatar-img");
         const avatarBox = card.querySelector(".avatar-inner");
-        avatarImg.addEventListener("error", () => avatarBox.classList.add("use-fallback"));
+        avatarImg.addEventListener("error", () => avatarBox.classList.add("use-fallback"), { once: true });
         const btnLogo = card.querySelector(".btn-logo");
-        btnLogo.addEventListener("error", () => btnLogo.classList.add("is-hidden"));
+        btnLogo.addEventListener("error", () => btnLogo.classList.add("is-hidden"), { once: true });
+        frag.appendChild(card);
       });
-    }
 
+      grid.replaceChildren(frag);
+    }
     renderPartners();
 
     // Render & Search Tab Announcement
@@ -942,7 +1068,7 @@
         (a.tag || "").toLowerCase().includes(q)
       );
       announceCount.textContent = `${filtered.length} Pengumuman`;
-      announceList.innerHTML = "";
+      const frag = document.createDocumentFragment();
 
       filtered.forEach((item) => {
         const el = document.createElement("article");
@@ -955,8 +1081,9 @@
             <span class="pill">${item.date || "Terbaru"}</span>
           </div>
         `;
-        announceList.appendChild(el);
+        frag.appendChild(el);
       });
+      announceList.replaceChildren(frag);
     }
     renderAnnouncements();
     document.getElementById("announceSearch").addEventListener("input", (e) => renderAnnouncements(e.target.value));
@@ -970,7 +1097,7 @@
     searchTrigger.addEventListener("click", () => {
       searchShell.classList.add("is-expanded");
       searchTrigger.setAttribute("aria-expanded", "true");
-      setTimeout(() => searchInput.focus(), 100);
+      requestAnimationFrame(() => searchInput.focus());
     });
     searchClose.addEventListener("click", () => {
       searchShell.classList.remove("is-expanded");
@@ -991,10 +1118,13 @@
         pageViews.forEach((view) => {
           const match = view.id === `page-${target}`;
           view.classList.toggle("is-active", match);
+          view.classList.remove("is-shown");
           if (match) requestAnimationFrame(() => view.classList.add("is-shown"));
-          else view.classList.remove("is-shown");
         });
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo(0, 0);
+        if (target === "devstudio" && isDevUnlocked()) {
+          renderSgPoster();
+        }
       });
     });
 
@@ -1022,13 +1152,265 @@
       setTimeout(() => { qCopy.textContent = "Salin Ringkasan"; }, 1800);
     });
 
-    // Tirai Masuk WELCOME
+    // ==========================================================
+    // DEV STUDIO: KUNCI SANDI APIP + GENERATOR FOTO SG (9:16)
+    // ==========================================================
+    const DEV_SESSION_KEY = "eleeven_dev_unlocked_v1";
+    const devLockBox = document.getElementById("devLockBox");
+    const devStudioBox = document.getElementById("devStudioBox");
+    const devKeyForm = document.getElementById("devKeyForm");
+    const devKeyInput = document.getElementById("devKeyInput");
+    const devKeyError = document.getElementById("devKeyError");
+    const lockDevBtn = document.getElementById("lockDevBtn");
+
+    const studioSelect = document.getElementById("studioPartnerSelect");
+    const studioGreeting = document.getElementById("studioGreeting");
+    const studioWatermark = document.getElementById("studioWatermark");
+    const studioTheme = document.getElementById("studioTheme");
+    const studioSlotInfo = document.getElementById("studioSlotInfo");
+    const downloadSgBtn = document.getElementById("downloadSgBtn");
+    const resetGreetingBtn = document.getElementById("resetGreetingBtn");
+    const sgCanvas = document.getElementById("sgCanvas");
+    const sgCtx = sgCanvas.getContext("2d");
+
+    function isDevUnlocked() {
+      return sessionStorage.getItem(DEV_SESSION_KEY) === "1";
+    }
+
+    function syncDevLockState() {
+      const unlocked = isDevUnlocked();
+      devLockBox.style.display = unlocked ? "none" : "block";
+      devStudioBox.style.display = unlocked ? "block" : "none";
+      if (unlocked) {
+        populateStudioSelect();
+        renderSgPoster();
+      }
+    }
+
+    devKeyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = devKeyInput.value.trim().toUpperCase();
+      if (entered === String(DEVELOPER_KEY).toUpperCase()) {
+        sessionStorage.setItem(DEV_SESSION_KEY, "1");
+        devKeyError.textContent = "";
+        devKeyInput.value = "";
+        syncDevLockState();
+      } else {
+        devKeyError.textContent = "Developer Key salah! Masukkan APIP.";
+      }
+    });
+
+    lockDevBtn.addEventListener("click", () => {
+      sessionStorage.removeItem(DEV_SESSION_KEY);
+      syncDevLockState();
+    });
+
+    function defaultGreetingFor(partner) {
+      const username = extractIgUsername(partner.url);
+      return `Resmi bergabung di ekosistem eleeven_eightx (@${username}). Selamat berkolaborasi dan tumbuh bersama!`;
+    }
+
+    function populateStudioSelect() {
+      studioSlotInfo.textContent = `Terdeteksi ${activePartners.length} / 100 Slot Aktif`;
+      const prevVal = studioSelect.value;
+      studioSelect.innerHTML = "";
+
+      activePartners.forEach((p, idx) => {
+        const u = extractIgUsername(p.url);
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `Slot #${p.slotNumber} — ${p.name || "@" + u} (${p.badge || "NO BADGE"})`;
+        studioSelect.appendChild(opt);
+      });
+
+      if (activePartners.length > 0) {
+        const latestIdx = String(activePartners.length - 1);
+        studioSelect.value = prevVal && Number(prevVal) < activePartners.length ? prevVal : latestIdx;
+        const selected = activePartners[Number(studioSelect.value)];
+        studioGreeting.value = defaultGreetingFor(selected);
+      }
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      let line = "";
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          line = words[i];
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) ctx.fillText(line, x, curY);
+      return curY;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function renderSgPoster() {
+      if (!activePartners.length) return;
+      const partner = activePartners[Number(studioSelect.value) || 0] || activePartners[0];
+      const username = extractIgUsername(partner.url);
+      const displayName = partner.name || `@${username}`;
+      const badge = String(partner.badge || "MEMBER").toUpperCase();
+      const greeting = studioGreeting.value.trim() || defaultGreetingFor(partner);
+      const watermark = studioWatermark.value.trim() || "eleeven_eightx";
+      const theme = studioTheme.value;
+
+      const W = 1080;
+      const H = 1920;
+      sgCtx.clearRect(0, 0, W, H);
+
+      // Background tema
+      const bgGrad = sgCtx.createLinearGradient(0, 0, W, H);
+      if (theme === "PURE_GLASS") {
+        bgGrad.addColorStop(0, "#f8fafc");
+        bgGrad.addColorStop(0.5, "#ffffff");
+        bgGrad.addColorStop(1, "#e2e8f0");
+      } else if (theme === "RGB_NEON") {
+        bgGrad.addColorStop(0, "#090d16");
+        bgGrad.addColorStop(0.5, "#111827");
+        bgGrad.addColorStop(1, "#1e1b4b");
+      } else {
+        bgGrad.addColorStop(0, "#09090b");
+        bgGrad.addColorStop(0.55, "#18181b");
+        bgGrad.addColorStop(1, "#09090b");
+      }
+      sgCtx.fillStyle = bgGrad;
+      sgCtx.fillRect(0, 0, W, H);
+
+      // Aksen warna badge / tema
+      let accent = "#f59e0b";
+      if (badge === "BIRU") accent = "#38bdf8";
+      if (theme === "RGB_NEON" || badge === "RGB") {
+        const rgb = sgCtx.createLinearGradient(90, 0, W - 90, 0);
+        rgb.addColorStop(0, "#ef4444");
+        rgb.addColorStop(0.35, "#f59e0b");
+        rgb.addColorStop(0.7, "#10b981");
+        rgb.addColorStop(1, "#3b82f6");
+        accent = rgb;
+      }
+
+      const isLight = theme === "PURE_GLASS";
+      const fgMain = isLight ? "#0f172a" : "#ffffff";
+      const fgMuted = isLight ? "#475569" : "rgba(255,255,255,0.72)";
+
+      // Header tag
+      sgCtx.textAlign = "center";
+      sgCtx.fillStyle = fgMuted;
+      sgCtx.font = "800 28px -apple-system, BlinkMacSystemFont, sans-serif";
+      sgCtx.fillText(`OFFICIAL PARTNERSHIP • SLOT #${partner.slotNumber}`, W / 2, 230);
+
+      // Kartu utama SG
+      drawRoundedRect(sgCtx, 74, 310, W - 148, 1210, 56);
+      sgCtx.fillStyle = isLight ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.05)";
+      sgCtx.fill();
+      sgCtx.lineWidth = 4;
+      sgCtx.strokeStyle = accent;
+      sgCtx.stroke();
+
+      // Lingkaran avatar + badge
+      const cx = W / 2;
+      const cy = 570;
+      sgCtx.beginPath();
+      sgCtx.arc(cx, cy, 150, 0, Math.PI * 2);
+      sgCtx.fillStyle = isLight ? "#0f172a" : "#1f2937";
+      sgCtx.fill();
+      sgCtx.lineWidth = 8;
+      sgCtx.strokeStyle = accent;
+      sgCtx.stroke();
+
+      sgCtx.fillStyle = "#ffffff";
+      sgCtx.font = "900 96px -apple-system, BlinkMacSystemFont, sans-serif";
+      sgCtx.fillText(displayName.charAt(0).toUpperCase(), cx, cy + 32);
+
+      // Pill verifikasi
+      const badgeLabel = badge === "EMAS" ? "✓ GOLD VERIFIED" : badge === "BIRU" ? "✓ BLUE VERIFIED" : badge === "RGB" ? "✓ RGB VERIFIED" : "PARTNER";
+      drawRoundedRect(sgCtx, cx - 190, 765, 380, 62, 31);
+      sgCtx.fillStyle = accent;
+      sgCtx.fill();
+      sgCtx.fillStyle = isLight ? "#ffffff" : "#09090b";
+      sgCtx.font = "900 24px -apple-system, BlinkMacSystemFont, sans-serif";
+      sgCtx.fillText(badgeLabel, cx, 805);
+
+      // Nama partner
+      sgCtx.fillStyle = fgMain;
+      sgCtx.font = "900 68px -apple-system, BlinkMacSystemFont, sans-serif";
+      wrapCanvasText(sgCtx, displayName, cx, 945, W - 230, 78);
+
+      // Handle IG
+      sgCtx.fillStyle = fgMuted;
+      sgCtx.font = "700 36px -apple-system, BlinkMacSystemFont, sans-serif";
+      sgCtx.fillText(`@${username}`, cx, 1085);
+
+      // Garis pemisah
+      sgCtx.fillStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.14)";
+      sgCtx.fillRect(190, 1140, W - 380, 3);
+
+      // Sambutan
+      sgCtx.fillStyle = fgMain;
+      sgCtx.font = "600 38px -apple-system, BlinkMacSystemFont, sans-serif";
+      wrapCanvasText(sgCtx, greeting, cx, 1235, W - 250, 54);
+
+      // Watermark bawah
+      sgCtx.fillStyle = fgMuted;
+      sgCtx.font = "800 30px -apple-system, BlinkMacSystemFont, sans-serif";
+      sgCtx.fillText(`WATERMARK • ${watermark}`, cx, 1690);
+    }
+
+    studioSelect.addEventListener("change", () => {
+      const selected = activePartners[Number(studioSelect.value)];
+      if (selected) studioGreeting.value = defaultGreetingFor(selected);
+      renderSgPoster();
+    });
+    studioGreeting.addEventListener("input", renderSgPoster);
+    studioWatermark.addEventListener("input", renderSgPoster);
+    studioTheme.addEventListener("change", renderSgPoster);
+
+    resetGreetingBtn.addEventListener("click", () => {
+      const selected = activePartners[Number(studioSelect.value)];
+      if (selected) studioGreeting.value = defaultGreetingFor(selected);
+      renderSgPoster();
+    });
+
+    downloadSgBtn.addEventListener("click", () => {
+      renderSgPoster();
+      const partner = activePartners[Number(studioSelect.value) || 0] || activePartners[0];
+      const username = extractIgUsername(partner.url);
+      const link = document.createElement("a");
+      link.download = `SG_Partner_Slot${partner.slotNumber}_${username}.png`;
+      link.href = sgCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    syncDevLockState();
+
+    // Tirai Masuk WELCOME (GPU-friendly)
     const curtain = document.getElementById("introCurtain");
-    setTimeout(() => {
-      curtain.classList.add("is-open");
-      document.body.classList.add("is-ready");
-    }, 1100);
-    setTimeout(() => { curtain.style.display = "none"; }, 2100);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          curtain.classList.add("is-open");
+          document.body.classList.add("is-ready");
+        }, 700);
+        setTimeout(() => {
+          curtain.style.display = "none";
+          curtain.remove();
+        }, 1650);
+      });
+    });
   </script>
 </body>
 </html>
