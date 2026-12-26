@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WELCOME — eleeven_eightx</title>
+  <title>eleeven_eightx — Partner Directory</title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -14,16 +14,16 @@
 
     :root {
       --bg: #ffffff;
-      --surface: rgba(255, 255, 255, 0.94);
+      --surface: #ffffff;
       --border: rgba(15, 23, 42, 0.08);
       --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.07);
       --ink: #0f172a;
       --muted: #52525b;
       --ios-spring: cubic-bezier(0.22, 1, 0.36, 1);
-      --ios-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --status-color: #10b981;
-      --status-glow: rgba(16, 185, 129, 0.45);
+      --ios-bounce: cubic-bezier(0.34, 1.45, 0.64, 1);
+      --status-color: #3b82f6;
+      --status-glow: rgba(59, 130, 246, 0.45);
     }
 
     body {
@@ -36,6 +36,62 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    body.is-updating {
+      overflow: hidden !important;
+      height: 100vh !important;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+    }
+    body.is-updating .wrap,
+    body.is-updating .white-sheen {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .update-lock {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #ffffff;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: auto;
+      text-align: center;
+    }
+    body.is-updating .update-lock { display: flex; }
+
+    .update-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 24px;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
+    }
+    .update-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      margin-bottom: 14px;
+    }
+    .update-dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; animation: statusPulse 1.8s ease-in-out infinite; }
+    .update-title { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 10px; }
+    .update-text { font-size: 13.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .update-brand { margin-top: 18px; font-size: 12px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; }
+
     .white-sheen {
       position: fixed;
       inset: 0;
@@ -46,7 +102,6 @@
         radial-gradient(circle at 88% 20%, rgba(15, 23, 42, 0.025) 0%, transparent 40%);
     }
 
-    /* Tirai Masuk: HANYA WELCOME (GPU transform only) */
     .intro-curtain {
       position: fixed;
       inset: 0;
@@ -57,45 +112,27 @@
       pointer-events: none;
       contain: strict;
     }
-
     .curtain-panel {
       position: absolute;
       left: 0; right: 0;
       height: 50.5%;
       background: #0d0d0f;
+      transform: translate3d(0, 0, 0);
       transition: transform 0.85s var(--ios-spring);
       will-change: transform;
     }
-
-    .curtain-top { top: 0; transform: translate3d(0, 0, 0); }
-    .curtain-bottom { bottom: 0; transform: translate3d(0, 0, 0); }
-
+    .curtain-top { top: 0; }
+    .curtain-bottom { bottom: 0; }
     .intro-content {
       position: relative;
       z-index: 2;
       text-align: center;
       color: #ffffff;
       padding: 0 24px;
-      transition: opacity 0.42s ease, transform 0.55s var(--ios-spring);
-      will-change: transform, opacity;
+      transition: opacity 0.42s ease, transform 0.6s var(--ios-spring);
     }
-
-    .intro-welcome {
-      font-size: clamp(34px, 9vw, 68px);
-      font-weight: 900;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .intro-brand {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
+    .intro-title { font-size: clamp(28px, 7.5vw, 56px); font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; }
+    .intro-sub { margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
     .intro-curtain.is-open .intro-content { opacity: 0; transform: translate3d(0, -16px, 0) scale(0.96); }
     .intro-curtain.is-open .curtain-top { transform: translate3d(0, -100%, 0); }
     .intro-curtain.is-open .curtain-bottom { transform: translate3d(0, 100%, 0); }
@@ -103,21 +140,15 @@
     .wrap {
       position: relative;
       z-index: 1;
-      max-width: 840px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 18px 16px 88px;
       opacity: 0;
-      transform: translate3d(0, 16px, 0);
-      transition: opacity 0.65s var(--ios-spring) 0.12s, transform 0.72s var(--ios-spring) 0.12s;
-      will-change: transform, opacity;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.6s var(--ios-spring) 0.1s, transform 0.68s var(--ios-spring) 0.1s;
     }
+    body.is-ready .wrap { opacity: 1; transform: translate3d(0, 0, 0); }
 
-    body.is-ready .wrap {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    /* Navigasi Ringan */
     .nav-bar {
       position: sticky;
       top: 10px;
@@ -125,7 +156,7 @@
       display: flex;
       gap: 6px;
       padding: 6px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border-radius: 22px;
       background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
@@ -145,26 +176,23 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.02em;
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.2s var(--ios-bounce), background-color 0.2s ease, color 0.2s ease;
     }
-    .nav-btn:active { transform: scale(0.92); }
+    .nav-btn:active { transform: scale(0.93); }
     .nav-btn:hover { color: var(--ink); background: rgba(15, 23, 42, 0.04); }
     .nav-btn.is-active { background: #0f172a; color: #ffffff; }
 
-    /* Hero */
     .hero {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding: 24px 18px;
-      border-radius: 26px;
+      border-radius: 24px;
       background: var(--surface);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
     }
-
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -178,199 +206,85 @@
       border: 1px solid var(--border);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-
     .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: 8px; height: 8px; border-radius: 50%;
       background: var(--status-color);
       box-shadow: 0 0 0 0 var(--status-glow);
-      animation: statusPulse 2s infinite;
+      animation: statusPulse 2.2s ease-in-out infinite;
     }
-
     @keyframes statusPulse {
       0%   { box-shadow: 0 0 0 0 var(--status-glow); }
-      70%  { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+      70%  { box-shadow: 0 0 0 7px rgba(0,0,0,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
     }
+    .hero-title { font-size: clamp(22px, 4.8vw, 34px); font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; }
+    .hero-sub { margin-top: 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
 
-    .hero-title {
-      font-size: clamp(23px, 5vw, 38px);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      text-transform: uppercase;
-    }
-
-    .hero-brand {
-      margin-top: 6px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* Halaman SPA */
     .page-view {
       display: none;
       opacity: 0;
       transform: translate3d(0, 10px, 0);
-      transition: opacity 0.26s var(--ios-spring), transform 0.34s var(--ios-spring);
-      will-change: transform, opacity;
+      transition: opacity 0.25s var(--ios-spring), transform 0.32s var(--ios-spring);
     }
     .page-view.is-active { display: block; }
     .page-view.is-shown { opacity: 1; transform: translate3d(0, 0, 0); }
 
-    /* Kotak Announcement Highlight */
     .announce-box {
       background: #0f172a;
       color: #ffffff;
-      border-radius: 26px;
-      padding: 26px 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+      border-radius: 24px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
     }
     .announce-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 6px; }
-    .announce-big { font-size: clamp(26px, 6.8vw, 50px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; text-transform: uppercase; margin-bottom: 10px; }
-    .announce-message { font-size: 14.5px; color: rgba(255,255,255,0.9); white-space: pre-line; }
+    .announce-big { font-size: clamp(22px, 5.2vw, 38px); font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 8px; }
+    .announce-message { font-size: 14px; color: rgba(255,255,255,0.88); }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding: 0 4px;
-      flex-wrap: wrap;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 0 4px; flex-wrap: wrap; }
     .section-title { font-size: 13px; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; }
     .section-count { font-size: 12px; color: var(--muted); font-weight: 600; }
 
-    /* Search Bar Gaya iOS */
     .search-shell {
       margin-bottom: 14px;
       padding: 5px;
-      border-radius: 22px;
+      border-radius: 20px;
       background: #f1f5f9;
       border: 1px solid var(--border);
-      transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ios-spring);
     }
-    .search-shell.is-expanded {
-      background: #ffffff;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1), 0 0 0 3px rgba(15, 23, 42, 0.06);
-    }
-
+    .search-shell.is-expanded { background: #ffffff; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
     .search-trigger {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 16px;
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px; border-radius: 15px; border: none; background: transparent;
+      color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
-    .search-trigger:active { transform: scale(0.98); }
-
-    .search-drawer {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 0.35s var(--ios-spring), opacity 0.25s ease;
-    }
-    .search-shell.is-expanded .search-drawer {
-      max-height: 120px;
-      opacity: 1;
-    }
-
+    .search-drawer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.34s var(--ios-spring), opacity 0.22s ease; }
+    .search-shell.is-expanded .search-drawer { grid-template-rows: 1fr; opacity: 1; }
+    .search-drawer-inner { overflow: hidden; }
     .search-row { display: flex; gap: 8px; padding: 4px 6px 6px; }
     .search-input {
-      flex: 1;
-      padding: 11px 13px;
-      border-radius: 14px;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      background: #f8fafc;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
+      flex: 1; padding: 11px 13px; border-radius: 13px;
+      border: 1px solid rgba(15, 23, 42, 0.12); background: #f8fafc;
+      color: var(--ink); font-family: inherit; font-size: 13.5px; outline: none;
     }
     .search-input:focus { background: #ffffff; border-color: #0f172a; }
+    .search-close { padding: 0 14px; border-radius: 13px; border: 1px solid var(--border); background: #ffffff; font-weight: 700; cursor: pointer; }
 
-    .search-close {
-      padding: 0 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Grid Partner */
-    .partner-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
+    .partner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .partner-card, .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; box-shadow: var(--shadow-sm);
       contain: layout style;
-      transition: transform 0.25s var(--ios-spring), box-shadow 0.25s ease, border-color 0.2s ease;
+      transition: transform 0.24s var(--ios-spring), border-color 0.2s ease;
     }
-
-    .partner-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .partner-card:hover, .panel:hover {
-      transform: translate3d(0, -3px, 0);
-      border-color: rgba(15, 23, 42, 0.16);
-      box-shadow: var(--shadow-md);
-    }
-    .partner-card:active { transform: scale(0.98); }
+    .partner-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .partner-card:hover, .panel:hover { transform: translate3d(0, -3px, 0); border-color: rgba(15, 23, 42, 0.16); }
 
     .partner-top { display: flex; align-items: center; gap: 12px; }
-
-    .avatar-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      padding: 2px;
-      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
-      flex-shrink: 0;
-    }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 13px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-
+    .avatar-wrap { width: 48px; height: 48px; border-radius: 15px; padding: 2px; background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4); flex-shrink: 0; }
+    .avatar-inner { width: 100%; height: 100%; border-radius: 13px; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
     .avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ig-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #0f172a; color: #fff; }
     .avatar-inner.use-fallback .avatar-img { display: none; }
@@ -382,81 +296,36 @@
     .partner-name { font-size: 15.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .partner-handle { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .verified-badge {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .verified-badge { width: 16px; height: 16px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
     .verified-badge.badge-biru { color: #1d9bf0; }
     .verified-badge.badge-emas { color: #d97706; }
-    .verified-badge.badge-rgb { animation: rgbText 2.4s linear infinite; }
+    .verified-badge.badge-rgb { animation: rgbText 2.8s linear infinite; }
     @keyframes rgbText {
-      0%   { color: #ef4444; }
-      25%  { color: #eab308; }
-      50%  { color: #10b981; }
-      75%  { color: #3b82f6; }
-      100% { color: #ef4444; }
+      0% { color: #ef4444; } 25% { color: #eab308; } 50% { color: #10b981; } 75% { color: #3b82f6; } 100% { color: #ef4444; }
     }
 
     .btn-ig {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: #0f172a;
-      color: #ffffff;
-      border: none;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.2s var(--ios-bounce), opacity 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 11px 14px; border-radius: 13px;
+      background: #0f172a; color: #ffffff; border: none; text-decoration: none;
+      font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: transform 0.2s var(--ios-bounce);
     }
     .btn-ig:active { transform: scale(0.95); }
-
-    .btn-ig.btn-biru {
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
-    }
-    .btn-ig.btn-emas {
-      background: linear-gradient(135deg, #d97706, #f59e0b, #b45309);
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
-    }
-    .btn-ig.btn-rgb {
-      background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ef4444);
-      background-size: 300% 100%;
-      animation: rgbBtn 3.2s linear infinite;
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.25);
-    }
-    @keyframes rgbBtn {
-      0%   { background-position: 0% 50%; }
-      100% { background-position: 300% 50%; }
-    }
-
+    .btn-ig.btn-biru { background: linear-gradient(135deg, #2563eb, #0ea5e9); }
+    .btn-ig.btn-emas { background: linear-gradient(135deg, #d97706, #f59e0b, #b45309); }
+    .btn-ig.btn-rgb { background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ef4444); background-size: 300% 100%; animation: rgbBtn 3.6s linear infinite; }
+    @keyframes rgbBtn { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    .btn-secondary { background: #f1f5f9; color: #0f172a; border: 1px solid var(--border); }
     .btn-logo { width: 17px; height: 17px; border-radius: 4px; object-fit: cover; background: #fff; flex-shrink: 0; }
     .btn-logo.is-hidden { display: none; }
     .btn-svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .stack { display: grid; gap: 12px; }
-    .panel-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .panel-title { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; }
     .panel-desc { font-size: 13.5px; color: var(--muted); }
     .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .pill {
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      background: #f1f5f9;
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
+    .pill { padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #f1f5f9; color: var(--ink); border: 1px solid var(--border); }
 
     .showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     .showcase-tile { background: #0f172a; color: #fff; border-radius: 20px; padding: 20px 14px; text-align: center; }
@@ -464,118 +333,53 @@
     .showcase-label { margin-top: 4px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
 
     .form-group { margin-bottom: 12px; }
-    .form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
     .form-input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 13px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.14); background: #ffffff;
+      font-family: inherit; font-size: 13.5px; outline: none;
     }
     .form-input:focus { border-color: #0f172a; }
 
     .summary-box {
-      display: none;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 13px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      white-space: pre-wrap;
+      display: none; margin-top: 12px; padding: 12px; border-radius: 13px;
+      background: #f8fafc; border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre-wrap;
     }
     .summary-box.show { display: block; }
 
-    /* Dev Studio / Poster SG */
-    .dev-lock-card {
-      max-width: 440px;
-      margin: 12px auto;
-      text-align: center;
-      padding: 28px 22px;
-    }
-    .dev-error {
-      margin-top: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #dc2626;
-      min-height: 18px;
-    }
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 14px;
-      align-items: start;
-    }
-    .sg-preview-wrap {
-      background: #0b0f19;
-      border-radius: 24px;
-      padding: 14px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      box-shadow: var(--shadow-md);
-    }
-    .sg-canvas {
-      display: block;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      border-radius: 18px;
-      background: #111827;
-    }
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .btn-secondary {
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid var(--border);
-    }
-    .slot-pill-info {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
+    .dev-lock-card { max-width: 440px; margin: 12px auto; text-align: center; padding: 28px 22px; }
+    .dev-error { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: #dc2626; min-height: 18px; }
+    .studio-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 14px; align-items: start; }
+    .sg-preview-wrap { background: #090d16; border-radius: 22px; padding: 12px; border: 1px solid rgba(15, 23, 42, 0.14); box-shadow: var(--shadow-md); }
+    .sg-canvas { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 16px; background: #111827; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .dev-status { margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
 
-    .footer {
-      margin-top: 38px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding: 14px;
-      border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
+    .footer { margin-top: 38px; text-align: center; font-size: 12px; color: var(--muted); padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
 
-    @media (max-width: 720px) {
-      .studio-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .partner-grid, .showcase-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .intro-curtain { display: none; }
-      body .wrap { opacity: 1; transform: none; }
-    }
+    @media (max-width: 740px) { .studio-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .partner-grid, .showcase-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+  <div class="update-lock" role="dialog" aria-modal="true">
+    <div class="update-card">
+      <div class="update-badge"><span class="update-dot"></span><span>MAINTENANCE</span></div>
+      <h2 class="update-title">SISTEM SEDANG DIPERBARUI</h2>
+      <p class="update-text">LAGI ADA MAINTENANCE ATAU PERUBAHAN PADA WEBSITE, TUNGGU AJA YAA</p>
+      <div class="update-brand">eleeven_eightx</div>
+    </div>
+  </div>
+
   <div class="white-sheen" aria-hidden="true"></div>
 
-  <!-- Tirai Masuk: HANYA WELCOME -->
   <div id="introCurtain" class="intro-curtain" aria-hidden="true">
     <div class="curtain-panel curtain-top"></div>
     <div class="curtain-panel curtain-bottom"></div>
     <div class="intro-content">
-      <div class="intro-welcome">WELCOME</div>
-      <div class="intro-brand">eleeven_eightx</div>
+      <div class="intro-title">eleeven_eightx</div>
+      <div class="intro-sub">Partner Directory</div>
     </div>
   </div>
 
@@ -592,12 +396,9 @@
     </nav>
 
     <header class="hero">
-      <div class="eyebrow">
-        <span class="dot"></span>
-        <span id="statusLabel">Pure White Glass</span>
-      </div>
-      <h1 class="hero-title">WELCOME WEB PARTNER</h1>
-      <div class="hero-brand">eleeven_eightx</div>
+      <div class="eyebrow"><span class="dot"></span><span id="statusLabel">Pure White Glass</span></div>
+      <h1 class="hero-title">eleeven_eightx PARTNER HUB</h1>
+      <p class="hero-sub">Direktori partner terverifikasi, pengumuman resmi, dan studio aset visual.</p>
     </header>
 
     <!-- 1. PARTNER -->
@@ -615,13 +416,15 @@
 
       <div id="searchShell" class="search-shell">
         <button type="button" id="searchTrigger" class="search-trigger" aria-expanded="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <span>Cari Akun Instagram Partner</span>
         </button>
         <div class="search-drawer">
-          <div class="search-row">
-            <input type="search" id="partnerSearch" class="search-input" placeholder="Ketik nama atau @username IG..." />
-            <button type="button" id="searchClose" class="search-close">Tutup</button>
+          <div class="search-drawer-inner">
+            <div class="search-row">
+              <input type="search" id="partnerSearch" class="search-input" placeholder="Ketik nama atau @username IG..." />
+              <button type="button" id="searchClose" class="search-close">Tutup</button>
+            </div>
           </div>
         </div>
       </div>
@@ -635,9 +438,13 @@
         <h2 class="section-title">ANNOUNCEMENT</h2>
         <span id="announceCount" class="section-count"></span>
       </div>
-      <div id="announceSearchShell" class="search-shell is-expanded">
-        <div class="search-row" style="padding-top: 6px;">
-          <input type="search" id="announceSearch" class="search-input" placeholder="Cari pengumuman atau kata kunci..." />
+      <div class="search-shell is-expanded">
+        <div class="search-drawer">
+          <div class="search-drawer-inner">
+            <div class="search-row" style="padding-top: 6px;">
+              <input type="search" id="announceSearch" class="search-input" placeholder="Cari pengumuman atau kata kunci..." />
+            </div>
+          </div>
         </div>
       </div>
       <div id="announceList" class="stack"></div>
@@ -648,64 +455,31 @@
       <div class="showcase-grid">
         <div class="showcase-tile"><div id="statActive" class="showcase-num">0</div><div class="showcase-label">Partner Aktif</div></div>
         <div class="showcase-tile"><div class="showcase-num">100</div><div class="showcase-label">Slot Tersedia</div></div>
-        <div class="showcase-tile"><div class="showcase-num">60FPS</div><div class="showcase-label">Optimized</div></div>
+        <div class="showcase-tile"><div id="statVerified" class="showcase-num">0</div><div class="showcase-label">Terverifikasi</div></div>
       </div>
       <div class="stack">
-        <div class="panel">
-          <div class="panel-title">Direktori Partner Terverifikasi</div>
-          <p class="panel-desc">Semua akun di halaman Partner mendukung label verifikasi khusus: centang biru, centang emas, dan centang RGB dengan tombol menyala otomatis.</p>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Ekosistem Kolaborasi</div>
-          <p class="panel-desc">Hub resmi untuk memantau daftar partner, jadwal batch repost, aturan main komunitas, hingga pengajuan akun baru ke email admin <strong>aapis3308@gmail.com</strong>.</p>
-        </div>
+        <div class="panel"><div class="panel-title">Direktori Partner Terverifikasi</div><p class="panel-desc">Mendukung lencana centang BIRU, EMAS, dan RGB beserta tombol aksi khusus yang sinkron dengan status slot.</p></div>
+        <div class="panel"><div class="panel-title">Kanal Pengajuan Resmi</div><p class="panel-desc">Pengajuan slot baru diproses melalui tab Daftar menuju email admin <strong>aapis3308@gmail.com</strong>.</p></div>
       </div>
     </section>
 
     <!-- 4. JADWAL -->
     <section id="page-jadwal" class="page-view">
       <div class="stack">
-        <div class="panel">
-          <div class="panel-title">Batch Post &amp; Repost Harian</div>
-          <p class="panel-desc">Koordinasi unggahan konten dan repost story antar partner dilakukan sesuai giliran yang diumumkan admin pada tab Announcement.</p>
-          <div class="tag-row"><span class="pill">Rutin</span><span class="pill">Semua Partner</span></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Evaluasi Keaktifan Mingguan</div>
-          <p class="panel-desc">Setiap pekan admin memeriksa keaktifan akun, validitas link Instagram, serta status grup WhatsApp partner agar daftar tetap bersih dan aktif.</p>
-          <div class="tag-row"><span class="pill">Mingguan</span><span class="pill">Wajib</span></div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Pembukaan &amp; Penutupan Gelombang</div>
-          <p class="panel-desc">Status gelombang baru akan diperbarui melalui indikator warna server di header (HIJAU = Open, MERAH = Tutup, BIRU = Maintenance/Info) dan tab Announcement.</p>
-          <div class="tag-row"><span class="pill">Fleksibel</span><span class="pill">Admin Update</span></div>
-        </div>
+        <div class="panel"><div class="panel-title">Batch Post &amp; Repost Harian</div><p class="panel-desc">Distribusi konten dan repost story antar partner mengikuti rotasi yang diumumkan di tab Announcement.</p><div class="tag-row"><span class="pill">Rutin</span><span class="pill">Partner Aktif</span></div></div>
+        <div class="panel"><div class="panel-title">Audit Slot &amp; Link Mingguan</div><p class="panel-desc">Pemeriksaan validitas URL Instagram, keaktifan grup WA, serta kesesuaian lencana verifikasi.</p><div class="tag-row"><span class="pill">Mingguan</span><span class="pill">Wajib</span></div></div>
+        <div class="panel"><div class="panel-title">Update Gelombang &amp; Maintenance</div><p class="panel-desc">Perubahan status server (HIJAU, MERAH, BIRU) dan mode pembaruan dikendalikan langsung dari konfigurasi inti.</p><div class="tag-row"><span class="pill">Admin Control</span></div></div>
       </div>
     </section>
 
     <!-- 5. RULES -->
     <section id="page-rules" class="page-view">
       <div class="stack">
-        <div class="panel">
-          <div class="panel-title">1. Akun Asli &amp; Aktif</div>
-          <p class="panel-desc">Setiap partner wajib menggunakan akun Instagram aktif, bukan akun kloningan/spam, dan bersedia menjaga kualitas interaksi bersama komunitas.</p>
-        </div>
-        <div class="panel">
-          <div class="panel-title">2. Validitas Link Instagram &amp; WA</div>
-          <p class="panel-desc">Pastikan link akun Instagram dan grup WhatsApp partner selalu aktif dan dapat dibuka oleh publik. Jika ada perubahan username, segera laporkan ke admin.</p>
-        </div>
-        <div class="panel">
-          <div class="panel-title">3. Etika Promosi &amp; Anti Spam</div>
-          <p class="panel-desc">Dilarang keras menyebarkan link berbahaya, penipuan, judi, maupun komentar spam yang merugikan sesama partner atau merusak reputasi eleeven_eightx.</p>
-        </div>
-        <div class="panel">
-          <div class="panel-title">4. Ketentuan Verifikasi (Biru / Emas / RGB)</div>
-          <p class="panel-desc">Lencana centang verifikasi diberikan langsung oleh admin berdasarkan keaktifan, kontribusi kolaborasi, dan kepatuhan terhadap seluruh aturan komunitas.</p>
-        </div>
-        <div class="panel">
-          <div class="panel-title">5. Hak Evaluasi Admin</div>
-          <p class="panel-desc">Admin berhak memperbarui jadwal, memindahkan urutan slot, atau menonaktifkan slot partner yang melanggar ketentuan tanpa pemberitahuan sebelumnya.</p>
-        </div>
+        <div class="panel"><div class="panel-title">1. Akun Asli &amp; Aktif</div><p class="panel-desc">Wajib menggunakan akun Instagram aktif tanpa riwayat spam atau manipulasi interaksi.</p></div>
+        <div class="panel"><div class="panel-title">2. Validitas Link &amp; Kontak</div><p class="panel-desc">Link Instagram dan grup WhatsApp partner harus selalu dapat diakses publik; perubahan username wajib dilaporkan.</p></div>
+        <div class="panel"><div class="panel-title">3. Standar Konten &amp; Keamanan</div><p class="panel-desc">Dilarang menyebarkan tautan berbahaya, penipuan, perjudian, atau promosi yang merugikan sesama partner.</p></div>
+        <div class="panel"><div class="panel-title">4. Lencana Verifikasi</div><p class="panel-desc">Centang BIRU, EMAS, dan RGB ditetapkan oleh admin berdasarkan konsistensi kolaborasi dan kepatuhan aturan.</p></div>
+        <div class="panel"><div class="panel-title">5. Manajemen Slot</div><p class="panel-desc">Admin berhak memindahkan, menangguhkan, atau mencabut slot yang tidak memenuhi standar evaluasi.</p></div>
       </div>
     </section>
 
@@ -713,8 +487,8 @@
     <section id="page-stats" class="page-view">
       <div class="stack">
         <div class="panel"><div class="panel-title">Utilisasi Slot Partner</div><p id="statsUtil" class="panel-desc">Memuat statistik...</p></div>
-        <div class="panel"><div class="panel-title">Status Verifikasi</div><p id="statsVerified" class="panel-desc">Memuat data verifikasi...</p></div>
-        <div class="panel"><div class="panel-title">Optimalisasi Performa</div><p class="panel-desc">Arsitektur single-file HTML tanpa CDN luar, mengurangi penggunaan backdrop blur berlapis, dan memakai transform GPU untuk transisi ringan di HP.</p></div>
+        <div class="panel"><div class="panel-title">Distribusi Verifikasi</div><p id="statsVerified" class="panel-desc">Memuat data verifikasi...</p></div>
+        <div class="panel"><div class="panel-title">Arsitektur &amp; Performa</div><p class="panel-desc">Single-file HTML tanpa dependensi CDN eksternal, isolasi kartu GPU, dan generator canvas 1080x1920 lokal.</p></div>
       </div>
     </section>
 
@@ -728,45 +502,72 @@
           <div class="form-group"><label class="form-label" for="qWa">Link Grup WA Partner *</label><input type="url" id="qWa" class="form-input" placeholder="https://chat.whatsapp.com/..." required /></div>
           <div class="form-group"><label class="form-label" for="qPhone">Nomor Ponsel Admin *</label><input type="tel" id="qPhone" class="form-input" placeholder="081234567890" required /></div>
           <button type="submit" class="btn-ig">Kirim ke Gmail Admin (aapis3308@gmail.com)</button>
-          <button type="button" id="qCopy" class="btn-ig" style="margin-top: 8px;">Salin Ringkasan</button>
+          <button type="button" id="qCopy" class="btn-ig btn-secondary" style="margin-top: 8px;">Salin Ringkasan</button>
         </form>
         <div id="qSummary" class="summary-box"></div>
       </div>
     </section>
 
-    <!-- 8. DEV STUDIO (TERKUNCI DEVELOPER KEY: APIP) -->
+    <!-- 8. DEV STUDIO (KEY: APIP) -->
     <section id="page-devstudio" class="page-view">
       <div id="devLockBox" class="panel dev-lock-card">
-        <div class="panel-title">DEV STUDIO LOCKED</div>
-        <p class="panel-desc" style="margin-bottom: 14px;">Generator Foto Story IG (9:16) otomatis dari slot partner 1–100.</p>
+        <div class="panel-title">DEVELOPER STUDIO</div>
+        <p class="panel-desc" style="margin-bottom: 14px;">Akses terbatas untuk generator aset Story IG &amp; manajemen slot 1–100.</p>
         <form id="devKeyForm">
           <div class="form-group" style="text-align: left;">
             <label class="form-label" for="devKeyInput">MASUKKAN DEVELOPER KEY :</label>
-            <input type="password" id="devKeyInput" class="form-input" placeholder="Ketik APIP" autocomplete="off" required />
+            <input type="password" id="devKeyInput" class="form-input" placeholder="APIP" autocomplete="off" required />
           </div>
-          <button type="submit" class="btn-ig">Buka Dev Studio</button>
+          <button type="submit" class="btn-ig">Buka Studio</button>
           <div id="devKeyError" class="dev-error"></div>
         </form>
       </div>
 
       <div id="devStudioBox" style="display: none;">
         <div class="section-head">
-          <h2 class="section-title">DEV STUDIO • SG POSTER</h2>
+          <h2 class="section-title">DEV STUDIO • ASSET GENERATOR</h2>
           <span id="studioSlotInfo" class="section-count"></span>
         </div>
 
         <div class="studio-grid">
           <div class="panel">
-            <p class="slot-pill-info">Otomatis membaca slot 1–100 yang terisi. Saat kamu tambah slot baru di koding, daftarnya ikut ter-update.</p>
+            <div class="form-group">
+              <label class="form-label" for="studioMode">Mode Output Canvas</label>
+              <select id="studioMode" class="form-input">
+                <option value="SINGLE">Single Partner Story (9:16)</option>
+                <option value="ALL_GRID">All Active Partners Grid (9:16)</option>
+              </select>
+            </div>
 
             <div class="form-group">
-              <label class="form-label" for="studioPartnerSelect">Pilih Partner Aktif (Slot 1–100)</label>
+              <label class="form-label" for="studioPartnerSelect">Pilih Slot Partner (1–100)</label>
               <select id="studioPartnerSelect" class="form-input"></select>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="studioGreeting">Sambutan di Foto SG</label>
-              <textarea id="studioGreeting" class="form-input" rows="3"></textarea>
+              <label class="form-label" for="studioBadgeOverride">Centang Verifikasi (Override / Preview)</label>
+              <select id="studioBadgeOverride" class="form-input">
+                <option value="AUTO">Ikuti Data Slot</option>
+                <option value="EMAS">Centang Emas</option>
+                <option value="BIRU">Centang Biru</option>
+                <option value="RGB">Centang RGB</option>
+                <option value="NONE">Tanpa Centang</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="studioPhotoUpload">Upload Foto / Logo Custom (Opsional)</label>
+              <input type="file" id="studioPhotoUpload" class="form-input" accept="image/*" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="studioHeadline">Judul Utama Poster</label>
+              <input type="text" id="studioHeadline" class="form-input" value="OFFICIAL PARTNER" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="studioNote">Catatan / Info Singkat</label>
+              <input type="text" id="studioNote" class="form-input" placeholder="Contoh: Slot Terverifikasi • Collab Batch #1" />
             </div>
 
             <div class="form-group">
@@ -775,19 +576,25 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="studioTheme">Tema Poster Story</label>
+              <label class="form-label" for="studioTheme">Tema Visual</label>
               <select id="studioTheme" class="form-input">
-                <option value="DARK_GOLD">Dark Obsidian + Gold Accent</option>
-                <option value="PURE_GLASS">Pure White Glass + Ink</option>
-                <option value="RGB_NEON">Midnight RGB Glow</option>
+                <option value="DARK_OBSIDIAN">Dark Obsidian + Accent</option>
+                <option value="PURE_GLASS">Pure White Glass</option>
+                <option value="ROYAL_BLUE">Royal Blue Slate</option>
+                <option value="RGB_NEON">Midnight RGB Frame</option>
               </select>
             </div>
 
             <button type="button" id="downloadSgBtn" class="btn-ig btn-emas">Download Foto SG (1080x1920 PNG)</button>
             <div class="btn-row">
-              <button type="button" id="resetGreetingBtn" class="btn-ig btn-secondary">Reset Sambutan</button>
+              <button type="button" id="copyCaptionBtn" class="btn-ig btn-secondary">Copy Caption</button>
+              <button type="button" id="exportJsonBtn" class="btn-ig btn-secondary">Export Active JSON</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="clearPhotoBtn" class="btn-ig btn-secondary">Hapus Foto Upload</button>
               <button type="button" id="lockDevBtn" class="btn-ig btn-secondary">Kunci Ulang</button>
             </div>
+            <div id="devStatus" class="dev-status"></div>
           </div>
 
           <div class="sg-preview-wrap">
@@ -797,173 +604,69 @@
       </div>
     </section>
 
-    <footer class="footer">&copy; eleeven_eightx &middot; Pure White Glass Hub</footer>
+    <footer class="footer">&copy; eleeven_eightx</footer>
   </div>
 
   <script>
-    // ==========================================================
-    // SANDI DEVELOPER STUDIO
-    // ==========================================================
     const DEVELOPER_KEY = "APIP";
-
-    // ==========================================================
-    // 1. STATUS SERVER (TITIK DI "Pure White Glass")
-    //    Pilihan: "HIJAU" | "MERAH" | "BIRU"
-    // ==========================================================
-    const STATUS_SERVER = "BIRU";
+    const MODE_UPDATE = "NON"; // "NON" | "UPDATE"
+    const STATUS_SERVER = "BIRU"; // "HIJAU" | "MERAH" | "BIRU"
     const STATUS_TEXT = "Pure White Glass";
-
-    // ==========================================================
-    // 2. PESAN UTAMA ANNOUNCED DI HALAMAN PARTNER
-    // ==========================================================
     const PESAN_ANNOUNCED =
-      "Selamat datang di pusat partner resmi eleeven_eightx. Pantau terus update info, jadwal collab, dan partner baru di tab Announcement.";
+      "Direktori partner resmi eleeven_eightx. Cek tab Announcement untuk pembaruan slot dan jadwal.";
 
-    // ==========================================================
-    // 3. DAFTAR PENGUMUMAN (TAB "Announcement" + SEARCH)
-    // ==========================================================
     const ANNOUNCEMENTS = [
       {
-        title: "Partner baru eleeven_eightx",
+        title: "Partner Baru Terdaftar",
         date: "By : Apip",
-        tag: "from the developer ",
-        body: "Wooop ada partner baru nihhh geng yuk cek "
+        tag: "Update",
+        body: "Penambahan slot partner baru telah sinkron pada direktori utama dan Studio Aset."
       },
       {
         title: "Pembukaan Slot Partner eleeven_eightx",
-        date: "Update Terbaru",
-        tag: "Resmi",
-        body: "Saat ini tersedia 100 slot partner yang siap diisi. Pastikan akun Instagram aktif dan link grup WhatsApp masih valid sebelum mengajukan pendaftaran melalui tab Daftar."
+        date: "Resmi",
+        tag: "Slot 1-100",
+        body: "Tersedia 100 slot terstruktur. Pengajuan baru diproses melalui tab Daftar."
       },
       {
-        title: "Fitur Centang Verifikasi & Tombol RGB",
-        date: "Info Sistem",
-        tag: "Fitur",
-        body: "Akun partner terpilih bisa mendapatkan lencana centang BIRU, EMAS, atau RGB serta tombol khusus yang menyala sesuai status verifikasi yang diatur admin."
-      },
-      {
-        title: "Aturan Koordinasi & Repost",
-        date: "Pengingat",
-        tag: "Rules",
-        body: "Harap selalu menjaga etika komunitas, tidak melakukan spam tautan berbahaya, dan mengikuti jadwal batch post yang telah ditentukan bersama."
+        title: "Sistem Verifikasi & Gaya Tombol",
+        date: "Info",
+        tag: "Badge",
+        body: "Lencana centang BIRU, EMAS, dan RGB serta gaya tombol khusus diatur langsung dari data slot."
       }
     ];
 
-    // ==========================================================
-    // 4. 100 SLOT AKUN PARTNER BERJEJER RAPI (TINGGAL ISI)
-    //    badge       : "" | "BIRU" | "EMAS" | "RGB"
-    //    buttonStyle : "" | "BIRU" | "EMAS" | "RGB"
-    // ==========================================================
     const PARTNER_LINKS = [
-      { name: "Misteri Garage", url: "https://www.instagram.com/misterigarage11?bqrl=a3VxbXBnNDJnN2tu", logo: "", badge: "EMAS", buttonStyle: "EMAS" }, // Slot 1
-      { name: "Privater Garage Vol. 2", url: "https://www.instagram.com/privatergarage._vol2?evlk=YTVxZmJ4cHl2bDRu", logo: "", badge: "RGB", buttonStyle: "EMAS" }, // Slot 2
-      { name: "quentes_heart", url: "https://www.instagram.com/quentes_heart?evlk=MWZobmFxYWw4NW15dg==", logo: "", badge: "EMAS", buttonStyle: "EMAS" }, // Slot 3
-      { name: "sevennhert7_", url: "https://www.instagram.com/sevennhert7_?bqrl=bjVsdGtzdnhjcm44", logo: "", badge: "BIRU", buttonStyle: "" }, // Slot 4
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 5
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 6
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 7
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 8
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 9
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 10
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 11
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 12
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 13
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 14
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 15
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 16
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 17
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 18
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 19
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 20
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 21
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 22
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 23
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 24
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 25
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 26
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 27
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 28
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 29
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 30
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 31
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 32
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 33
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 34
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 35
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 36
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 37
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 38
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 39
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 40
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 41
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 42
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 43
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 44
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 45
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 46
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 47
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 48
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 49
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 50
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 51
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 52
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 53
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 54
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 55
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 56
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 57
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 58
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 59
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 60
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 61
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 62
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 63
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 64
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 65
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 66
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 67
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 68
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 69
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 70
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 71
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 72
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 73
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 74
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 75
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 76
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 77
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 78
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 79
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 80
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 81
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 82
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 83
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 84
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 85
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 86
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 87
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 88
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 89
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 90
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 91
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 92
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 93
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 94
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 95
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 96
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 97
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 98
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }, // Slot 99
-      { name: "", url: "", logo: "", badge: "", buttonStyle: "" }  // Slot 100
+      { name: "Misteri Garage", url: "https://www.instagram.com/misterigarage11?bqrl=a3VxbXBnNDJnN2tu", logo: "", badge: "EMAS", buttonStyle: "EMAS" },
+      { name: "Privater Garage Vol. 2", url: "https://www.instagram.com/privatergarage._vol2?evlk=YTVxZmJ4cHl2bDRu", logo: "", badge: "RGB", buttonStyle: "EMAS" },
+      { name: "quentes_heart", url: "https://www.instagram.com/quentes_heart?evlk=MWZobmFxYWw4NW15dg==", logo: "", badge: "EMAS", buttonStyle: "EMAS" },
+      { name: "sevennhert7_", url: "https://www.instagram.com/sevennhert7_?bqrl=bjVsdGtzdnhjcm44", logo: "", badge: "BIRU", buttonStyle: "" },
+      ...Array.from({ length: 96 }, () => ({ name: "", url: "", logo: "", badge: "", buttonStyle: "" }))
     ];
 
-    // Terapkan warna Status Server
+    const isUpdateMode = String(MODE_UPDATE).trim().toUpperCase() === "UPDATE";
+    const curtain = document.getElementById("introCurtain");
+    if (isUpdateMode) {
+      document.body.classList.add("is-updating");
+      curtain.remove();
+    } else {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            curtain.classList.add("is-open");
+            document.body.classList.add("is-ready");
+          }, 520);
+          setTimeout(() => curtain.remove(), 1450);
+        });
+      });
+    }
+
     const statusMap = {
       HIJAU: { color: "#10b981", glow: "rgba(16, 185, 129, 0.45)" },
       MERAH: { color: "#ef4444", glow: "rgba(239, 68, 68, 0.45)" },
       BIRU:  { color: "#3b82f6", glow: "rgba(59, 130, 246, 0.45)" }
     };
-    const pickedStatus = statusMap[String(STATUS_SERVER).toUpperCase()] || statusMap.HIJAU;
+    const pickedStatus = statusMap[String(STATUS_SERVER).toUpperCase()] || statusMap.BIRU;
     document.documentElement.style.setProperty("--status-color", pickedStatus.color);
     document.documentElement.style.setProperty("--status-glow", pickedStatus.glow);
     document.getElementById("statusLabel").textContent = STATUS_TEXT;
@@ -978,32 +681,28 @@
       }
     }
 
-    const igAvatarSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
-    const igBtnSvg = `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+    const igAvatarSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+    const igBtnSvg = `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
 
     function getVerifiedSvg(badgeType) {
       const t = String(badgeType || "").toUpperCase();
-      if (t !== "BIRU" && t !== "EMAS" && t !== "RGB") return "";
+      if (!["BIRU", "EMAS", "RGB"].includes(t)) return "";
       const cls = t === "BIRU" ? "badge-biru" : t === "EMAS" ? "badge-emas" : "badge-rgb";
-      return `<span class="verified-badge ${cls}" title="Verified ${t}">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-          <path d="M12 2l2.39 1.73 2.94-.32 1.24 2.68 2.68 1.24-.32 2.94L22.66 12l-1.73 2.39.32 2.94-2.68 1.24-1.24 2.68-2.94-.32L12 22.66l-2.39-1.73-2.94.32-1.24-2.68-2.68-1.24.32-2.94L1.34 12l1.73-2.39-.32-2.94 2.68-1.24 1.24-2.68 2.94.32L12 2zm-1.1 14.3l6.1-6.1-1.4-1.4-4.7 4.7-2.2-2.2-1.4 1.4 3.6 3.6z"/>
-        </svg>
-      </span>`;
+      return `<span class="verified-badge ${cls}" title="Verified ${t}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2l2.39 1.73 2.94-.32 1.24 2.68 2.68 1.24-.32 2.94L22.66 12l-1.73 2.39.32 2.94-2.68 1.24-1.24 2.68-2.94-.32L12 22.66l-2.39-1.73-2.94.32-1.24-2.68-2.68-1.24.32-2.94L1.34 12l1.73-2.39-.32-2.94 2.68-1.24 1.24-2.68 2.94.32L12 2zm-1.1 14.3l6.1-6.1-1.4-1.4-4.7 4.7-2.2-2.2-1.4 1.4 3.6 3.6z"/></svg></span>`;
     }
 
-    // Baca otomatis slot 1..100 yang terisi
     const activePartners = PARTNER_LINKS
       .map((item, idx) => ({ ...item, slotNumber: idx + 1 }))
       .filter((item) => item && item.url && item.url.trim() !== "");
-
     const verifiedCount = activePartners.filter((p) => ["BIRU", "EMAS", "RGB"].includes(String(p.badge || "").toUpperCase())).length;
+
+    document.getElementById("statActive").textContent = String(activePartners.length);
+    document.getElementById("statVerified").textContent = String(verifiedCount);
+    document.getElementById("statsUtil").textContent = `${activePartners.length} dari 100 slot aktif (${100 - activePartners.length} slot kosong).`;
+    document.getElementById("statsVerified").textContent = `${verifiedCount} akun memiliki lencana verifikasi (Biru / Emas / RGB).`;
 
     const grid = document.getElementById("partnerGrid");
     const countEl = document.getElementById("partnerCount");
-    document.getElementById("statActive").textContent = String(activePartners.length);
-    document.getElementById("statsUtil").textContent = `${activePartners.length} dari 100 slot partner aktif (${100 - activePartners.length} slot kosong siap diisi).`;
-    document.getElementById("statsVerified").textContent = `${verifiedCount} akun terverifikasi (Biru / Emas / RGB).`;
 
     function renderPartners(keyword = "") {
       const q = keyword.trim().toLowerCase();
@@ -1014,7 +713,6 @@
       });
       countEl.textContent = `${filtered.length} / ${activePartners.length} Aktif`;
       const frag = document.createDocumentFragment();
-
       filtered.forEach((partner) => {
         const username = extractIgUsername(partner.url);
         const displayName = (partner.name && partner.name.trim()) || `@${username}`;
@@ -1026,23 +724,17 @@
         card.className = "partner-card";
         card.innerHTML = `
           <div class="partner-top">
-            <div class="avatar-wrap"><div class="avatar-inner"><img class="avatar-img" src="${logoSrc}" alt="Logo ${displayName}" loading="lazy" /><div class="ig-fallback">${igAvatarSvg}</div></div></div>
+            <div class="avatar-wrap"><div class="avatar-inner"><img class="avatar-img" src="${logoSrc}" alt="${displayName}" loading="lazy" /><div class="ig-fallback">${igAvatarSvg}</div></div></div>
             <div class="partner-meta">
               <div class="partner-role">SLOT #${partner.slotNumber}</div>
-              <div class="partner-name-row">
-                <div class="partner-name">${displayName}</div>
-                ${getVerifiedSvg(partner.badge)}
-              </div>
+              <div class="partner-name-row"><div class="partner-name">${displayName}</div>${getVerifiedSvg(partner.badge)}</div>
               <div class="partner-handle">@${username}</div>
             </div>
           </div>
           <a class="btn-ig ${btnClass}" href="${partner.url}" target="_blank" rel="noopener noreferrer">
-            <img class="btn-logo" src="${logoSrc}" alt="" loading="lazy" />
-            ${igBtnSvg}
-            <span>Buka @${username}</span>
+            <img class="btn-logo" src="${logoSrc}" alt="" loading="lazy" />${igBtnSvg}<span>Buka @${username}</span>
           </a>
         `;
-
         const avatarImg = card.querySelector(".avatar-img");
         const avatarBox = card.querySelector(".avatar-inner");
         avatarImg.addEventListener("error", () => avatarBox.classList.add("use-fallback"), { once: true });
@@ -1050,37 +742,21 @@
         btnLogo.addEventListener("error", () => btnLogo.classList.add("is-hidden"), { once: true });
         frag.appendChild(card);
       });
-
       grid.replaceChildren(frag);
     }
     renderPartners();
 
-    // Render & Search Tab Announcement
     const announceList = document.getElementById("announceList");
     const announceCount = document.getElementById("announceCount");
-
     function renderAnnouncements(keyword = "") {
       const q = keyword.trim().toLowerCase();
-      const filtered = ANNOUNCEMENTS.filter((a) =>
-        !q ||
-        (a.title || "").toLowerCase().includes(q) ||
-        (a.body || "").toLowerCase().includes(q) ||
-        (a.tag || "").toLowerCase().includes(q)
-      );
+      const filtered = ANNOUNCEMENTS.filter((a) => !q || `${a.title} ${a.body} ${a.tag}`.toLowerCase().includes(q));
       announceCount.textContent = `${filtered.length} Pengumuman`;
       const frag = document.createDocumentFragment();
-
       filtered.forEach((item) => {
         const el = document.createElement("article");
         el.className = "panel";
-        el.innerHTML = `
-          <div class="panel-title">${item.title}</div>
-          <p class="panel-desc">${item.body}</p>
-          <div class="tag-row">
-            <span class="pill">${item.tag || "Info"}</span>
-            <span class="pill">${item.date || "Terbaru"}</span>
-          </div>
-        `;
+        el.innerHTML = `<div class="panel-title">${item.title}</div><p class="panel-desc">${item.body}</p><div class="tag-row"><span class="pill">${item.tag}</span><span class="pill">${item.date}</span></div>`;
         frag.appendChild(el);
       });
       announceList.replaceChildren(frag);
@@ -1088,12 +764,10 @@
     renderAnnouncements();
     document.getElementById("announceSearch").addEventListener("input", (e) => renderAnnouncements(e.target.value));
 
-    // iOS Search Bar Partner
     const searchShell = document.getElementById("searchShell");
     const searchTrigger = document.getElementById("searchTrigger");
     const searchInput = document.getElementById("partnerSearch");
     const searchClose = document.getElementById("searchClose");
-
     searchTrigger.addEventListener("click", () => {
       searchShell.classList.add("is-expanded");
       searchTrigger.setAttribute("aria-expanded", "true");
@@ -1107,10 +781,8 @@
     });
     searchInput.addEventListener("input", (e) => renderPartners(e.target.value));
 
-    // Navigasi Tab
     const navButtons = document.querySelectorAll(".nav-btn");
     const pageViews = document.querySelectorAll(".page-view");
-
     navButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.page;
@@ -1122,81 +794,93 @@
           if (match) requestAnimationFrame(() => view.classList.add("is-shown"));
         });
         window.scrollTo(0, 0);
-        if (target === "devstudio" && isDevUnlocked()) {
-          renderSgPoster();
-        }
+        if (target === "devstudio" && isDevUnlocked()) renderSgPoster();
       });
     });
 
-    // Form Daftar
     const qForm = document.getElementById("quickForm");
     const qSummary = document.getElementById("qSummary");
     const qCopy = document.getElementById("qCopy");
-
     qForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const ig = document.getElementById("qIg").value.trim();
       const followers = document.getElementById("qFollowers").value.trim();
       const wa = document.getElementById("qWa").value.trim();
       const phone = document.getElementById("qPhone").value.trim();
-      const text = ["Pendaftaran Partner eleeven_eightx", `• IG: ${ig}`, `• Follower: ${followers}`, `• Grup WA: ${wa}`, `• No Admin: ${phone}`].join("\n");
+      const text = ["Pengajuan Partner eleeven_eightx", `IG: ${ig}`, `Follower: ${followers}`, `WA: ${wa}`, `Admin: ${phone}`].join("\n");
       qSummary.textContent = text;
       qSummary.classList.add("show");
       window.location.href = `mailto:aapis3308@gmail.com?subject=${encodeURIComponent("Partner - " + ig)}&body=${encodeURIComponent(text)}`;
     });
-
     qCopy.addEventListener("click", () => {
       if (!qSummary.textContent) return;
       navigator.clipboard?.writeText(qSummary.textContent);
-      qCopy.textContent = "Tersalin!";
-      setTimeout(() => { qCopy.textContent = "Salin Ringkasan"; }, 1800);
+      qCopy.textContent = "Tersalin";
+      setTimeout(() => { qCopy.textContent = "Salin Ringkasan"; }, 1600);
     });
 
-    // ==========================================================
-    // DEV STUDIO: KUNCI SANDI APIP + GENERATOR FOTO SG (9:16)
-    // ==========================================================
-    const DEV_SESSION_KEY = "eleeven_dev_unlocked_v1";
+    // DEV STUDIO
+    const DEV_SESSION_KEY = "eleeven_dev_unlocked_v2";
     const devLockBox = document.getElementById("devLockBox");
     const devStudioBox = document.getElementById("devStudioBox");
     const devKeyForm = document.getElementById("devKeyForm");
     const devKeyInput = document.getElementById("devKeyInput");
     const devKeyError = document.getElementById("devKeyError");
-    const lockDevBtn = document.getElementById("lockDevBtn");
+    const devStatus = document.getElementById("devStatus");
 
+    const studioMode = document.getElementById("studioMode");
     const studioSelect = document.getElementById("studioPartnerSelect");
-    const studioGreeting = document.getElementById("studioGreeting");
+    const studioBadgeOverride = document.getElementById("studioBadgeOverride");
+    const studioPhotoUpload = document.getElementById("studioPhotoUpload");
+    const studioHeadline = document.getElementById("studioHeadline");
+    const studioNote = document.getElementById("studioNote");
     const studioWatermark = document.getElementById("studioWatermark");
     const studioTheme = document.getElementById("studioTheme");
     const studioSlotInfo = document.getElementById("studioSlotInfo");
     const downloadSgBtn = document.getElementById("downloadSgBtn");
-    const resetGreetingBtn = document.getElementById("resetGreetingBtn");
+    const copyCaptionBtn = document.getElementById("copyCaptionBtn");
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const clearPhotoBtn = document.getElementById("clearPhotoBtn");
+    const lockDevBtn = document.getElementById("lockDevBtn");
+
     const sgCanvas = document.getElementById("sgCanvas");
     const sgCtx = sgCanvas.getContext("2d");
+    let uploadedPhotoImg = null;
 
-    function isDevUnlocked() {
-      return sessionStorage.getItem(DEV_SESSION_KEY) === "1";
+    function isDevUnlocked() { return sessionStorage.getItem(DEV_SESSION_KEY) === "1"; }
+
+    function populateStudioSelect() {
+      studioSlotInfo.textContent = `${activePartners.length} / 100 Slot Aktif`;
+      const prev = studioSelect.value;
+      studioSelect.innerHTML = "";
+      activePartners.forEach((p, idx) => {
+        const u = extractIgUsername(p.url);
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `Slot #${p.slotNumber} — ${p.name || "@" + u}`;
+        studioSelect.appendChild(opt);
+      });
+      if (activePartners.length) {
+        studioSelect.value = prev && Number(prev) < activePartners.length ? prev : String(activePartners.length - 1);
+      }
     }
 
     function syncDevLockState() {
-      const unlocked = isDevUnlocked();
-      devLockBox.style.display = unlocked ? "none" : "block";
-      devStudioBox.style.display = unlocked ? "block" : "none";
-      if (unlocked) {
-        populateStudioSelect();
-        renderSgPoster();
-      }
+      const ok = isDevUnlocked();
+      devLockBox.style.display = ok ? "none" : "block";
+      devStudioBox.style.display = ok ? "block" : "none";
+      if (ok) { populateStudioSelect(); renderSgPoster(); }
     }
 
     devKeyForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const entered = devKeyInput.value.trim().toUpperCase();
-      if (entered === String(DEVELOPER_KEY).toUpperCase()) {
+      if (devKeyInput.value.trim().toUpperCase() === DEVELOPER_KEY.toUpperCase()) {
         sessionStorage.setItem(DEV_SESSION_KEY, "1");
         devKeyError.textContent = "";
         devKeyInput.value = "";
         syncDevLockState();
       } else {
-        devKeyError.textContent = "Developer Key salah! Masukkan APIP.";
+        devKeyError.textContent = "Key tidak valid.";
       }
     });
 
@@ -1205,49 +889,24 @@
       syncDevLockState();
     });
 
-    function defaultGreetingFor(partner) {
-      const username = extractIgUsername(partner.url);
-      return `Resmi bergabung di ekosistem eleeven_eightx (@${username}). Selamat berkolaborasi dan tumbuh bersama!`;
-    }
+    studioPhotoUpload.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => { uploadedPhotoImg = img; renderSgPoster(); devStatus.textContent = "Foto custom dimuat."; };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    });
 
-    function populateStudioSelect() {
-      studioSlotInfo.textContent = `Terdeteksi ${activePartners.length} / 100 Slot Aktif`;
-      const prevVal = studioSelect.value;
-      studioSelect.innerHTML = "";
-
-      activePartners.forEach((p, idx) => {
-        const u = extractIgUsername(p.url);
-        const opt = document.createElement("option");
-        opt.value = String(idx);
-        opt.textContent = `Slot #${p.slotNumber} — ${p.name || "@" + u} (${p.badge || "NO BADGE"})`;
-        studioSelect.appendChild(opt);
-      });
-
-      if (activePartners.length > 0) {
-        const latestIdx = String(activePartners.length - 1);
-        studioSelect.value = prevVal && Number(prevVal) < activePartners.length ? prevVal : latestIdx;
-        const selected = activePartners[Number(studioSelect.value)];
-        studioGreeting.value = defaultGreetingFor(selected);
-      }
-    }
-
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-      const words = String(text || "").split(/\s+/).filter(Boolean);
-      let line = "";
-      let curY = y;
-      for (let i = 0; i < words.length; i++) {
-        const testLine = line ? `${line} ${words[i]}` : words[i];
-        if (ctx.measureText(testLine).width > maxWidth && line) {
-          ctx.fillText(line, x, curY);
-          line = words[i];
-          curY += lineHeight;
-        } else {
-          line = testLine;
-        }
-      }
-      if (line) ctx.fillText(line, x, curY);
-      return curY;
-    }
+    clearPhotoBtn.addEventListener("click", () => {
+      uploadedPhotoImg = null;
+      studioPhotoUpload.value = "";
+      renderSgPoster();
+      devStatus.textContent = "Foto custom dihapus.";
+    });
 
     function drawRoundedRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
@@ -1259,158 +918,196 @@
       ctx.closePath();
     }
 
+    function drawCheckmarkBadge(ctx, cx, cy, radius, badgeType) {
+      const t = String(badgeType || "").toUpperCase();
+      if (!["BIRU", "EMAS", "RGB"].includes(t)) return;
+      let fill = "#1d9bf0";
+      if (t === "EMAS") fill = "#f59e0b";
+      if (t === "RGB") {
+        const g = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+        g.addColorStop(0, "#ef4444"); g.addColorStop(0.35, "#f59e0b"); g.addColorStop(0.7, "#10b981"); g.addColorStop(1, "#3b82f6");
+        fill = g;
+      }
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#0b0f19";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - radius * 0.42, cy + radius * 0.02);
+      ctx.lineTo(cx - radius * 0.12, cy + radius * 0.34);
+      ctx.lineTo(cx + radius * 0.45, cy - radius * 0.32);
+      ctx.lineWidth = Math.max(4, radius * 0.24);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      let line = "";
+      let curY = y;
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          line = w;
+          curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, curY);
+    }
+
     function renderSgPoster() {
       if (!activePartners.length) return;
+      const W = 1080, H = 1920;
+      const theme = studioTheme.value;
+      const watermark = studioWatermark.value.trim() || "eleeven_eightx";
+      const bg = sgCtx.createLinearGradient(0, 0, W, H);
+      let accent = "#f59e0b", fg = "#ffffff", muted = "rgba(255,255,255,0.68)", cardBg = "rgba(255,255,255,0.05)";
+
+      if (theme === "PURE_GLASS") {
+        bg.addColorStop(0, "#f8fafc"); bg.addColorStop(1, "#e2e8f0");
+        fg = "#0f172a"; muted = "#475569"; cardBg = "rgba(255,255,255,0.92)"; accent = "#0f172a";
+      } else if (theme === "ROYAL_BLUE") {
+        bg.addColorStop(0, "#091224"); bg.addColorStop(1, "#172554");
+        accent = "#38bdf8";
+      } else if (theme === "RGB_NEON") {
+        bg.addColorStop(0, "#090b10"); bg.addColorStop(1, "#18181b");
+        const rgb = sgCtx.createLinearGradient(70, 0, W - 70, 0);
+        rgb.addColorStop(0, "#ef4444"); rgb.addColorStop(0.35, "#f59e0b"); rgb.addColorStop(0.7, "#10b981"); rgb.addColorStop(1, "#3b82f6");
+        accent = rgb;
+      } else {
+        bg.addColorStop(0, "#09090b"); bg.addColorStop(1, "#18181b");
+      }
+
+      sgCtx.fillStyle = bg;
+      sgCtx.fillRect(0, 0, W, H);
+      sgCtx.textAlign = "center";
+
+      if (studioMode.value === "ALL_GRID") {
+        sgCtx.fillStyle = muted;
+        sgCtx.font = "800 28px -apple-system, BlinkMacSystemFont, sans-serif";
+        sgCtx.fillText(`${activePartners.length} / 100 ACTIVE SLOTS`, W / 2, 160);
+        sgCtx.fillStyle = fg;
+        sgCtx.font = "900 58px -apple-system, BlinkMacSystemFont, sans-serif";
+        sgCtx.fillText(studioHeadline.value.trim() || "PARTNER DIRECTORY", W / 2, 235);
+
+        const cols = 2;
+        const padX = 72, gap = 28;
+        const cardW = (W - padX * 2 - gap) / cols;
+        const cardH = 260;
+        activePartners.slice(0, 8).forEach((p, i) => {
+          const col = i % cols, row = Math.floor(i / cols);
+          const x = padX + col * (cardW + gap);
+          const y = 310 + row * (cardH + gap);
+          drawRoundedRect(sgCtx, x, y, cardW, cardH, 32);
+          sgCtx.fillStyle = cardBg; sgCtx.fill();
+          sgCtx.lineWidth = 3; sgCtx.strokeStyle = accent; sgCtx.stroke();
+
+          sgCtx.fillStyle = muted; sgCtx.font = "800 22px -apple-system, sans-serif";
+          sgCtx.fillText(`SLOT #${p.slotNumber}`, x + cardW / 2, y + 66);
+          sgCtx.fillStyle = fg; sgCtx.font = "900 34px -apple-system, sans-serif";
+          sgCtx.fillText((p.name || extractIgUsername(p.url)).slice(0, 18), x + cardW / 2, y + 125);
+          sgCtx.fillStyle = muted; sgCtx.font = "600 24px -apple-system, sans-serif";
+          sgCtx.fillText(`@${extractIgUsername(p.url)}`, x + cardW / 2, y + 172);
+          if (["BIRU", "EMAS", "RGB"].includes(String(p.badge || "").toUpperCase())) {
+            drawCheckmarkBadge(sgCtx, x + cardW / 2, y + 216, 18, p.badge);
+          }
+        });
+
+        sgCtx.fillStyle = muted; sgCtx.font = "800 28px -apple-system, sans-serif";
+        sgCtx.fillText(watermark, W / 2, 1740);
+        return;
+      }
+
       const partner = activePartners[Number(studioSelect.value) || 0] || activePartners[0];
       const username = extractIgUsername(partner.url);
       const displayName = partner.name || `@${username}`;
-      const badge = String(partner.badge || "MEMBER").toUpperCase();
-      const greeting = studioGreeting.value.trim() || defaultGreetingFor(partner);
-      const watermark = studioWatermark.value.trim() || "eleeven_eightx";
-      const theme = studioTheme.value;
+      const badge = studioBadgeOverride.value === "AUTO" ? String(partner.badge || "") : studioBadgeOverride.value;
 
-      const W = 1080;
-      const H = 1920;
-      sgCtx.clearRect(0, 0, W, H);
-
-      // Background tema
-      const bgGrad = sgCtx.createLinearGradient(0, 0, W, H);
-      if (theme === "PURE_GLASS") {
-        bgGrad.addColorStop(0, "#f8fafc");
-        bgGrad.addColorStop(0.5, "#ffffff");
-        bgGrad.addColorStop(1, "#e2e8f0");
-      } else if (theme === "RGB_NEON") {
-        bgGrad.addColorStop(0, "#090d16");
-        bgGrad.addColorStop(0.5, "#111827");
-        bgGrad.addColorStop(1, "#1e1b4b");
-      } else {
-        bgGrad.addColorStop(0, "#09090b");
-        bgGrad.addColorStop(0.55, "#18181b");
-        bgGrad.addColorStop(1, "#09090b");
-      }
-      sgCtx.fillStyle = bgGrad;
-      sgCtx.fillRect(0, 0, W, H);
-
-      // Aksen warna badge / tema
-      let accent = "#f59e0b";
-      if (badge === "BIRU") accent = "#38bdf8";
-      if (theme === "RGB_NEON" || badge === "RGB") {
-        const rgb = sgCtx.createLinearGradient(90, 0, W - 90, 0);
-        rgb.addColorStop(0, "#ef4444");
-        rgb.addColorStop(0.35, "#f59e0b");
-        rgb.addColorStop(0.7, "#10b981");
-        rgb.addColorStop(1, "#3b82f6");
-        accent = rgb;
-      }
-
-      const isLight = theme === "PURE_GLASS";
-      const fgMain = isLight ? "#0f172a" : "#ffffff";
-      const fgMuted = isLight ? "#475569" : "rgba(255,255,255,0.72)";
-
-      // Header tag
-      sgCtx.textAlign = "center";
-      sgCtx.fillStyle = fgMuted;
+      sgCtx.fillStyle = muted;
       sgCtx.font = "800 28px -apple-system, BlinkMacSystemFont, sans-serif";
-      sgCtx.fillText(`OFFICIAL PARTNERSHIP • SLOT #${partner.slotNumber}`, W / 2, 230);
+      sgCtx.fillText(`SLOT #${partner.slotNumber} / 100`, W / 2, 200);
 
-      // Kartu utama SG
-      drawRoundedRect(sgCtx, 74, 310, W - 148, 1210, 56);
-      sgCtx.fillStyle = isLight ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.05)";
-      sgCtx.fill();
-      sgCtx.lineWidth = 4;
-      sgCtx.strokeStyle = accent;
-      sgCtx.stroke();
+      sgCtx.fillStyle = fg;
+      sgCtx.font = "900 54px -apple-system, BlinkMacSystemFont, sans-serif";
+      sgCtx.fillText(studioHeadline.value.trim() || "OFFICIAL PARTNER", W / 2, 275);
 
-      // Lingkaran avatar + badge
-      const cx = W / 2;
-      const cy = 570;
-      sgCtx.beginPath();
-      sgCtx.arc(cx, cy, 150, 0, Math.PI * 2);
-      sgCtx.fillStyle = isLight ? "#0f172a" : "#1f2937";
-      sgCtx.fill();
-      sgCtx.lineWidth = 8;
-      sgCtx.strokeStyle = accent;
-      sgCtx.stroke();
+      drawRoundedRect(sgCtx, 74, 340, W - 148, 1180, 56);
+      sgCtx.fillStyle = cardBg; sgCtx.fill();
+      sgCtx.lineWidth = 4; sgCtx.strokeStyle = accent; sgCtx.stroke();
 
-      sgCtx.fillStyle = "#ffffff";
-      sgCtx.font = "900 96px -apple-system, BlinkMacSystemFont, sans-serif";
-      sgCtx.fillText(displayName.charAt(0).toUpperCase(), cx, cy + 32);
+      const cx = W / 2, cy = 620, r = 165;
+      sgCtx.save();
+      sgCtx.beginPath(); sgCtx.arc(cx, cy, r, 0, Math.PI * 2); sgCtx.clip();
+      if (uploadedPhotoImg) {
+        sgCtx.drawImage(uploadedPhotoImg, cx - r, cy - r, r * 2, r * 2);
+      } else {
+        sgCtx.fillStyle = "#111827"; sgCtx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        sgCtx.fillStyle = "#ffffff"; sgCtx.font = "900 108px -apple-system, sans-serif";
+        sgCtx.fillText(displayName.charAt(0).toUpperCase(), cx, cy + 38);
+      }
+      sgCtx.restore();
+      sgCtx.beginPath(); sgCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      sgCtx.lineWidth = 8; sgCtx.strokeStyle = accent; sgCtx.stroke();
 
-      // Pill verifikasi
-      const badgeLabel = badge === "EMAS" ? "✓ GOLD VERIFIED" : badge === "BIRU" ? "✓ BLUE VERIFIED" : badge === "RGB" ? "✓ RGB VERIFIED" : "PARTNER";
-      drawRoundedRect(sgCtx, cx - 190, 765, 380, 62, 31);
-      sgCtx.fillStyle = accent;
-      sgCtx.fill();
-      sgCtx.fillStyle = isLight ? "#ffffff" : "#09090b";
-      sgCtx.font = "900 24px -apple-system, BlinkMacSystemFont, sans-serif";
-      sgCtx.fillText(badgeLabel, cx, 805);
+      if (["BIRU", "EMAS", "RGB"].includes(badge)) {
+        drawCheckmarkBadge(sgCtx, cx + 115, cy + 115, 42, badge);
+      }
 
-      // Nama partner
-      sgCtx.fillStyle = fgMain;
-      sgCtx.font = "900 68px -apple-system, BlinkMacSystemFont, sans-serif";
-      wrapCanvasText(sgCtx, displayName, cx, 945, W - 230, 78);
+      sgCtx.fillStyle = fg;
+      sgCtx.font = "900 72px -apple-system, BlinkMacSystemFont, sans-serif";
+      wrapText(sgCtx, displayName, cx, 930, W - 240, 82);
 
-      // Handle IG
-      sgCtx.fillStyle = fgMuted;
-      sgCtx.font = "700 36px -apple-system, BlinkMacSystemFont, sans-serif";
+      sgCtx.fillStyle = muted;
+      sgCtx.font = "700 38px -apple-system, BlinkMacSystemFont, sans-serif";
       sgCtx.fillText(`@${username}`, cx, 1085);
 
-      // Garis pemisah
-      sgCtx.fillStyle = isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.14)";
-      sgCtx.fillRect(190, 1140, W - 380, 3);
+      const noteText = studioNote.value.trim() || `Verified Partner • ${badge || "Standard"} Tier`;
+      sgCtx.fillStyle = fg;
+      sgCtx.font = "600 34px -apple-system, BlinkMacSystemFont, sans-serif";
+      wrapText(sgCtx, noteText, cx, 1210, W - 260, 48);
 
-      // Sambutan
-      sgCtx.fillStyle = fgMain;
-      sgCtx.font = "600 38px -apple-system, BlinkMacSystemFont, sans-serif";
-      wrapCanvasText(sgCtx, greeting, cx, 1235, W - 250, 54);
-
-      // Watermark bawah
-      sgCtx.fillStyle = fgMuted;
+      sgCtx.fillStyle = muted;
       sgCtx.font = "800 30px -apple-system, BlinkMacSystemFont, sans-serif";
-      sgCtx.fillText(`WATERMARK • ${watermark}`, cx, 1690);
+      sgCtx.fillText(watermark, W / 2, 1710);
     }
 
-    studioSelect.addEventListener("change", () => {
-      const selected = activePartners[Number(studioSelect.value)];
-      if (selected) studioGreeting.value = defaultGreetingFor(selected);
-      renderSgPoster();
-    });
-    studioGreeting.addEventListener("input", renderSgPoster);
-    studioWatermark.addEventListener("input", renderSgPoster);
-    studioTheme.addEventListener("change", renderSgPoster);
-
-    resetGreetingBtn.addEventListener("click", () => {
-      const selected = activePartners[Number(studioSelect.value)];
-      if (selected) studioGreeting.value = defaultGreetingFor(selected);
-      renderSgPoster();
-    });
+    [studioMode, studioSelect, studioBadgeOverride, studioHeadline, studioNote, studioWatermark, studioTheme]
+      .forEach((el) => el.addEventListener(el.tagName === "SELECT" ? "change" : "input", renderSgPoster));
 
     downloadSgBtn.addEventListener("click", () => {
       renderSgPoster();
       const partner = activePartners[Number(studioSelect.value) || 0] || activePartners[0];
-      const username = extractIgUsername(partner.url);
-      const link = document.createElement("a");
-      link.download = `SG_Partner_Slot${partner.slotNumber}_${username}.png`;
-      link.href = sgCanvas.toDataURL("image/png");
-      link.click();
+      const a = document.createElement("a");
+      a.download = studioMode.value === "ALL_GRID" ? "SG_Partners_Grid.png" : `SG_Slot${partner.slotNumber}_${extractIgUsername(partner.url)}.png`;
+      a.href = sgCanvas.toDataURL("image/png");
+      a.click();
+      devStatus.textContent = "PNG berhasil diunduh.";
+    });
+
+    copyCaptionBtn.addEventListener("click", () => {
+      const partner = activePartners[Number(studioSelect.value) || 0] || activePartners[0];
+      const u = extractIgUsername(partner.url);
+      const caption = `${studioHeadline.value.trim() || "OFFICIAL PARTNER"} — ${partner.name || "@" + u} (@${u}) • Slot #${partner.slotNumber}/100 • ${studioWatermark.value.trim() || "eleeven_eightx"}`;
+      navigator.clipboard?.writeText(caption);
+      devStatus.textContent = "Caption disalin.";
+    });
+
+    exportJsonBtn.addEventListener("click", () => {
+      const json = JSON.stringify(activePartners, null, 2);
+      navigator.clipboard?.writeText(json);
+      devStatus.textContent = `${activePartners.length} slot aktif (JSON) disalin ke clipboard.`;
     });
 
     syncDevLockState();
-
-    // Tirai Masuk WELCOME (GPU-friendly)
-    const curtain = document.getElementById("introCurtain");
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          curtain.classList.add("is-open");
-          document.body.classList.add("is-ready");
-        }, 700);
-        setTimeout(() => {
-          curtain.style.display = "none";
-          curtain.remove();
-        }, 1650);
-      });
-    });
   </script>
 </body>
 </html>
